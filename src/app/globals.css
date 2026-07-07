@@ -622,6 +622,48 @@ html[data-experience-view] [data-next-badge-root] {
 @media (max-width: 767px) {
   .flip-card-scene {
     touch-action: pan-y;
+    perspective: none;
+  }
+
+  .flip-card-inner--mobile {
+    transform: none !important;
+    transition: opacity 0.25s ease;
+  }
+
+  .flip-card-inner--mobile .flip-card-face {
+    position: absolute;
+    inset: 0;
+    transform: none !important;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .flip-card-inner--mobile .flip-card-face:first-child {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .flip-card-inner--mobile.is-flipped .flip-card-face:first-child {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .flip-card-inner--mobile.is-flipped .flip-card-face--back {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .experience-section {
+    touch-action: pan-y;
+  }
+
+  .experience-card {
+    touch-action: pan-y;
   }
 }
 

@@ -29,7 +29,7 @@ function MarqueeRow({
     <div
       className={`hero-marquee-row absolute left-1/2 w-[175%] -translate-x-1/2 overflow-visible sm:w-[155%] md:w-[145%] lg:w-[140%] ${
         position === "top"
-          ? "top-[30%] -rotate-[9deg] sm:top-[27%] sm:-rotate-[11deg] md:top-[25%] md:-rotate-[13deg] lg:top-[24%] lg:-rotate-[14deg]"
+          ? "top-[22%] -rotate-[9deg] sm:top-[20%] sm:-rotate-[11deg] md:top-[21%] md:-rotate-[13deg] lg:top-[20%] lg:-rotate-[14deg]"
           : "bottom-[28%] rotate-[9deg] sm:bottom-[26%] sm:rotate-[11deg] md:bottom-[24%] md:rotate-[13deg] lg:bottom-[24%] lg:rotate-[14deg]"
       }`}
     >
