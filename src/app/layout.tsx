@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dhwanit Prajapati | AI-Focused Full Stack Developer",
+  title: "Dhwanit Prajapati | AI Engineer & Full Stack Developer",
   description:
     "Portfolio of Dhwanit Prajapati — Building intelligent AI products, modern web apps, and premium digital experiences.",
 };

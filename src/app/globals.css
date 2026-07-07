@@ -597,17 +597,32 @@ html[data-experience-view] [data-next-badge-root] {
 .flip-card-back-scroll {
   flex: 1 1 auto;
   min-height: 0;
-  max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
+.flip-card-tech-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.flip-card-tech-scroll::-webkit-scrollbar,
 .flip-card-back-scroll::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
+}
+
+@media (max-width: 767px) {
+  .flip-card-scene {
+    touch-action: pan-y;
+  }
 }
 
 .flip-card-scene:hover .flip-card-border-glow {

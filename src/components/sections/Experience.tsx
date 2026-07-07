@@ -12,9 +12,24 @@ import { experience } from "@/data/portfolio";
 
 const CARD_WIDTH = 500;
 const CARD_HEIGHT = 315;
+const CARD_HEIGHT_MOBILE = 380;
 const FLIP_DRAG_THRESHOLD = 14;
-const VISIBLE_RESPONSIBILITIES = 5;
-const VISIBLE_TECH = 8;
+const VISIBLE_RESPONSIBILITIES_DESKTOP = 5;
+const VISIBLE_RESPONSIBILITIES_MOBILE = 3;
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  return isMobile;
+}
 
 function EmvChip() {
   return (
@@ -241,6 +256,7 @@ function FlipExperienceCard({
 }) {
   const [flipped, setFlipped] = useState(false);
   const pointer = useRef({ x: 0, y: 0, moved: false });
+  const isMobile = useIsMobile();
 
   const toggleFlip = useCallback(() => {
     setFlipped((prev) => !prev);
@@ -258,8 +274,12 @@ function FlipExperienceCard({
     }
   };
 
-  const handlePointerUp = () => {
-    if (!pointer.current.moved) toggleFlip();
+  const handlePointerUp = (e: React.PointerEvent) => {
+    const dx = Math.abs(e.clientX - pointer.current.x);
+    const dy = Math.abs(e.clientY - pointer.current.y);
+    if (dx < FLIP_DRAG_THRESHOLD && dy < FLIP_DRAG_THRESHOLD) {
+      toggleFlip();
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -269,8 +289,11 @@ function FlipExperienceCard({
     }
   };
 
-  const visibleResponsibilities = item.responsibilities.slice(0, VISIBLE_RESPONSIBILITIES);
-  const visibleTech = item.techStack.slice(0, VISIBLE_TECH);
+  const visibleResponsibilities = item.responsibilities.slice(
+    0,
+    isMobile ? VISIBLE_RESPONSIBILITIES_MOBILE : VISIBLE_RESPONSIBILITIES_DESKTOP
+  );
+  const cardHeight = isMobile ? CARD_HEIGHT_MOBILE : CARD_HEIGHT;
 
   return (
     <motion.article
@@ -278,11 +301,11 @@ function FlipExperienceCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.45, delay: index * 0.07 }}
-      className="experience-card w-[min(500px,calc(100vw-3rem))] shrink-0 snap-center md:w-[500px] md:snap-none"
-      style={{ height: CARD_HEIGHT }}
+      className="experience-card w-[min(500px,calc(100vw-3rem))] shrink-0 md:w-[500px]"
+      style={{ height: cardHeight }}
     >
       <div
-        className="flip-card-scene group h-full w-full cursor-pointer touch-pan-x"
+        className="flip-card-scene group h-full w-full cursor-pointer touch-manipulation"
         role="button"
         tabIndex={0}
         aria-pressed={flipped}
@@ -390,7 +413,11 @@ function FlipExperienceCard({
                 {item.title}
               </p>
 
-              <div className="flip-card-back-scroll mt-1.5">
+              <div
+                className="flip-card-back-scroll mt-1.5 min-h-0 flex-1"
+                data-lenis-prevent
+                onPointerDown={(e) => e.stopPropagation()}
+              >
                 <p className="mb-1 text-[7px] font-medium tracking-[0.12em] text-white/40 uppercase">
                   Responsibilities
                 </p>
@@ -402,12 +429,18 @@ function FlipExperienceCard({
                     </li>
                   ))}
                 </ul>
+              </div>
 
-                <p className="mt-2 mb-1 text-[7px] font-medium tracking-[0.12em] text-white/40 uppercase">
+              <div className="mt-2 shrink-0 border-t border-white/[0.08] pt-2">
+                <p className="mb-1.5 text-[7px] font-medium tracking-[0.12em] text-white/40 uppercase">
                   Tech Stack
                 </p>
-                <div className="flex max-h-[42px] flex-wrap gap-1 overflow-hidden">
-                  {visibleTech.map((tech) => (
+                <div
+                  className="flip-card-tech-scroll flex max-h-[72px] flex-wrap gap-1 overflow-y-auto md:max-h-[56px]"
+                  data-lenis-prevent
+                  onPointerDown={(e) => e.stopPropagation()}
+                >
+                  {item.techStack.map((tech) => (
                     <span
                       key={tech}
                       className="rounded-full border border-violet-400/20 bg-violet-500/10 px-1.5 py-0.5 text-[8px] font-medium leading-none text-violet-200/90"
@@ -455,7 +488,7 @@ export default function ExperienceSection() {
     <section
       ref={sectionRef}
       id="experience"
-      className="experience-section relative min-h-screen overflow-hidden border-t border-[var(--border)] pt-[90px] pb-[160px]"
+      className="experience-section relative min-h-screen overflow-x-hidden border-t border-[var(--border)] pt-[90px] pb-[160px]"
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -482,7 +515,7 @@ export default function ExperienceSection() {
       </p>
 
       <div className="relative z-10 mx-auto mt-10 w-full max-w-[1100px] px-4 md:mt-12 lg:mt-14">
-        <div className="flex min-h-[315px] flex-col items-center justify-center gap-8 md:flex-row md:items-stretch">
+        <div className="flex flex-col items-center justify-center gap-8 md:min-h-[315px] md:flex-row md:items-stretch">
           {experience.map((item, i) => (
             <FlipExperienceCard key={item.id} item={item} index={i} />
           ))}
