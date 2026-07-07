@@ -1,0 +1,493 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Building2,
+  CheckCircle2,
+  RotateCcw,
+  Sparkles,
+} from "lucide-react";
+import { experience } from "@/data/portfolio";
+
+const CARD_WIDTH = 500;
+const CARD_HEIGHT = 315;
+const FLIP_DRAG_THRESHOLD = 14;
+const VISIBLE_RESPONSIBILITIES = 5;
+const VISIBLE_TECH = 8;
+
+function EmvChip() {
+  return (
+    <div
+      className="relative h-[26px] w-[36px] overflow-hidden rounded-[5px] border border-[#b8860b]/70 shadow-[inset_0_1px_2px_rgba(255,255,255,0.35)]"
+      style={{
+        background: "linear-gradient(145deg, #f0d878 0%, #d4af37 35%, #b8860b 70%, #e8c547 100%)",
+      }}
+      aria-hidden
+    >
+      <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-px p-[3px] opacity-35">
+        {Array.from({ length: 9 }).map((_, i) => (
+          <div key={i} className="rounded-[1px] bg-[#8b6914]/55" />
+        ))}
+      </div>
+      <div className="absolute top-0 left-0 h-full w-[38%] border-r border-[#8b6914]/30 bg-black/10" />
+    </div>
+  );
+}
+
+function ContactlessWaves() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 28 28" fill="none" className="text-white/55" aria-hidden>
+      <path d="M8 14c0-3.3 2.7-6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M5 14c0-5 4-9 9-9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M11 14c0-1.7 1.3-3 3-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function CardBrand({ variant }: { variant: "violet" | "cyan" }) {
+  const color = variant === "violet" ? "#a78bfa" : "#22d3ee";
+  return (
+    <div className="flex flex-col items-end" aria-hidden>
+      <div
+        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15"
+        style={{ background: `radial-gradient(circle at 30% 30%, ${color}44, transparent 70%)` }}
+      >
+        <span className="text-[10px] font-bold tracking-tight text-white/90">DP</span>
+      </div>
+      <span className="mt-0.5 font-mono text-[7px] tracking-[0.2em] text-white/35 uppercase">
+        Experience
+      </span>
+    </div>
+  );
+}
+
+function HolographicBand() {
+  return (
+    <div
+      className="pointer-events-none absolute top-[52%] -right-12 left-[18%] h-12 -rotate-[14deg] opacity-30"
+      style={{
+        background:
+          "linear-gradient(90deg, transparent, rgba(99,102,241,0.34), rgba(56,189,248,0.3), rgba(167,139,250,0.28), transparent)",
+      }}
+      aria-hidden
+    />
+  );
+}
+
+function CardTexture({
+  id,
+  variant,
+}: {
+  id: number;
+  variant: "violet" | "cyan";
+}) {
+  const accent = variant === "violet" ? "#8b5cf6" : "#06b6d4";
+  const isVioletCard = variant === "violet";
+
+  const baseGradient = isVioletCard
+    ? `
+      linear-gradient(155deg, #08030f 0%, #18082f 32%, #2a0f52 58%, #120826 78%, #07030e 100%),
+      radial-gradient(ellipse 78% 62% at 18% 18%, rgba(168,85,247,0.28) 0%, transparent 56%),
+      radial-gradient(ellipse 62% 54% at 86% 84%, rgba(139,92,246,0.25) 0%, transparent 54%),
+      radial-gradient(ellipse 38% 30% at 52% 46%, rgba(196,181,253,0.14) 0%, transparent 58%)
+    `
+    : `
+      linear-gradient(145deg, #020611 0%, #041427 24%, #07203a 48%, #04192f 70%, #020611 100%),
+      radial-gradient(ellipse 95% 72% at 16% 22%, rgba(37,99,235,0.32) 0%, transparent 56%),
+      radial-gradient(ellipse 76% 58% at 86% 76%, rgba(14,116,144,0.3) 0%, transparent 54%),
+      radial-gradient(ellipse 42% 34% at 56% 44%, rgba(59,130,246,0.22) 0%, transparent 58%)
+    `;
+
+  const overlayGradient = isVioletCard
+    ? `
+      linear-gradient(120deg, rgba(255,255,255,0.05) 0%, transparent 36%),
+      radial-gradient(ellipse at 76% 22%, rgba(255,255,255,0.06) 0%, transparent 38%),
+      radial-gradient(ellipse at 22% 84%, rgba(196,181,253,0.14) 0%, transparent 42%)
+    `
+    : `
+      linear-gradient(125deg, rgba(255,255,255,0.06) 0%, transparent 42%),
+      radial-gradient(ellipse at 26% 20%, rgba(255,255,255,0.09) 0%, transparent 42%),
+      radial-gradient(ellipse at 84% 86%, rgba(56,189,248,0.16) 0%, transparent 44%)
+    `;
+
+  return (
+    <div className="absolute inset-0 overflow-hidden rounded-[16px]">
+      <div
+        className="exp-card-gradient absolute inset-0"
+        style={{
+          backgroundImage: baseGradient,
+        }}
+      />
+      {isVioletCard && (
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.34]"
+          style={{
+            backgroundImage: "url('/experience-mern-paint.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            mixBlendMode: "screen",
+          }}
+        />
+      )}
+      <div
+        className="absolute inset-0 opacity-[0.16]"
+        style={{
+          backgroundImage: overlayGradient,
+        }}
+      />
+      <svg className="absolute inset-0 h-full w-full opacity-[0.1]" aria-hidden>
+        <defs>
+          <pattern id={`exp-marble-${id}`} width="54" height="54" patternUnits="userSpaceOnUse">
+            {isVioletCard ? (
+              <>
+                <circle cx="10" cy="10" r="1.2" fill={accent} opacity="0.2" />
+                <circle cx="28" cy="28" r="0.9" fill={accent} opacity="0.14" />
+                <path
+                  d="M4 44 L24 24 L44 44"
+                  stroke={accent}
+                  strokeWidth="0.35"
+                  fill="none"
+                  opacity="0.24"
+                />
+              </>
+            ) : (
+              <>
+                <circle cx="8" cy="8" r="1.2" fill={accent} opacity="0.2" />
+                <circle cx="30" cy="20" r="1" fill={accent} opacity="0.16" />
+                <circle cx="46" cy="40" r="1.3" fill={accent} opacity="0.2" />
+                <path
+                  d="M6 14 L46 14 M6 30 L46 30"
+                  stroke={accent}
+                  strokeWidth="0.26"
+                  opacity="0.2"
+                />
+                <path
+                  d="M0 40 C10 34, 22 34, 32 40 S54 46, 54 40"
+                  stroke={accent}
+                  strokeWidth="0.28"
+                  fill="none"
+                  opacity="0.26"
+                />
+              </>
+            )}
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#exp-marble-${id})`} />
+      </svg>
+      {!isVioletCard && (
+        <>
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.42]"
+            style={{
+              backgroundImage: "url('/experience-prompt-paint.png')",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              mixBlendMode: "screen",
+            }}
+          />
+          <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.24]" viewBox="0 0 100 100" aria-hidden>
+            <path
+              d="M-10 20 C8 4, 30 20, 44 10 C60 -2, 82 14, 108 2 L108 30 L-10 42 Z"
+              fill="rgba(30,64,175,0.3)"
+            />
+            <path
+              d="M-10 48 C8 36, 28 56, 46 46 C68 34, 88 54, 108 40 L108 62 L-10 74 Z"
+              fill="rgba(14,116,144,0.28)"
+            />
+            <path
+              d="M-10 72 C12 60, 30 84, 50 72 C72 60, 94 80, 108 66 L108 88 L-10 98 Z"
+              fill="rgba(37,99,235,0.24)"
+            />
+          </svg>
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.2]"
+            style={{
+              backgroundImage:
+                "radial-gradient(120% 80% at 10% 20%, rgba(96,165,250,0.25) 0%, transparent 60%), radial-gradient(90% 70% at 88% 78%, rgba(56,189,248,0.22) 0%, transparent 58%)",
+              filter: "blur(8px)",
+            }}
+          />
+        </>
+      )}
+      <div
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+        }}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_130%,rgba(56,189,248,0.18),transparent_58%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/52 via-transparent to-white/[0.03]" />
+    </div>
+  );
+}
+
+function CardEffects() {
+  return (
+    <>
+      <div className="exp-flip-shine-loop pointer-events-none absolute inset-0 z-20 rounded-[16px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="flip-card-border-glow exp-border-pulse pointer-events-none absolute -inset-px z-30 rounded-[17px] opacity-0 transition-opacity duration-300" style={{ boxShadow: "0 0 24px rgba(139,92,246,0.35), inset 0 0 20px rgba(99,102,241,0.12)" }} />
+    </>
+  );
+}
+
+function FlipExperienceCard({
+  item,
+  index,
+}: {
+  item: (typeof experience)[0];
+  index: number;
+}) {
+  const [flipped, setFlipped] = useState(false);
+  const pointer = useRef({ x: 0, y: 0, moved: false });
+
+  const toggleFlip = useCallback(() => {
+    setFlipped((prev) => !prev);
+  }, []);
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    pointer.current = { x: e.clientX, y: e.clientY, moved: false };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const dx = Math.abs(e.clientX - pointer.current.x);
+    const dy = Math.abs(e.clientY - pointer.current.y);
+    if (dx > FLIP_DRAG_THRESHOLD || dy > FLIP_DRAG_THRESHOLD) {
+      pointer.current.moved = true;
+    }
+  };
+
+  const handlePointerUp = () => {
+    if (!pointer.current.moved) toggleFlip();
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleFlip();
+    }
+  };
+
+  const visibleResponsibilities = item.responsibilities.slice(0, VISIBLE_RESPONSIBILITIES);
+  const visibleTech = item.techStack.slice(0, VISIBLE_TECH);
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.45, delay: index * 0.07 }}
+      className="experience-card w-[min(500px,calc(100vw-3rem))] shrink-0 snap-center md:w-[500px] md:snap-none"
+      style={{ height: CARD_HEIGHT }}
+    >
+      <div
+        className="flip-card-scene group h-full w-full cursor-pointer touch-pan-x"
+        role="button"
+        tabIndex={0}
+        aria-pressed={flipped}
+        aria-label={`${item.title} experience card. ${flipped ? "Showing details" : "Showing summary"}. Press to flip.`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={() => {
+          pointer.current.moved = true;
+        }}
+        onKeyDown={handleKeyDown}
+      >
+        <div
+          className={`flip-card-inner ${flipped ? "is-flipped" : ""}`}
+          style={{
+            boxShadow: flipped
+              ? "0 24px 60px rgba(0,0,0,0.55), 0 0 48px rgba(139,92,246,0.2)"
+              : "0 14px 40px rgba(0,0,0,0.45), 0 0 32px rgba(99,102,241,0.1)",
+          }}
+        >
+          {/* Front — credit card */}
+          <div className="flip-card-face credit-card-face border border-white/[0.12]">
+            <CardTexture id={item.id} variant={item.variant} />
+            <HolographicBand />
+            <div className="exp-card-shine pointer-events-none absolute inset-0 z-20 rounded-[16px]" />
+            <CardEffects />
+
+            <div className="flip-card-content flex h-full flex-col px-6 py-5 md:px-7 md:py-6">
+              <div className="flex items-start justify-between">
+                <EmvChip />
+                <div className="flex items-center gap-3">
+                  <ContactlessWaves />
+                  <CardBrand variant={item.variant} />
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col items-center justify-center py-2 text-center">
+                {item.roleLines.map((line) => (
+                  <p
+                    key={line}
+                    className="font-semibold leading-[1.18] tracking-[0.22em] text-white uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]"
+                    style={{ fontSize: "clamp(0.9rem, 2.6vw, 1.15rem)" }}
+                  >
+                    {line}
+                  </p>
+                ))}
+              </div>
+
+              <p className="mb-3 text-center font-mono text-[10px] tracking-[0.35em] text-white/25">
+                •••• •••• •••• {String(item.id).padStart(4, "0")}
+              </p>
+
+              <div className="flex items-end justify-between gap-6">
+                <div className="min-w-0">
+                  <p className="text-[8px] font-medium tracking-[0.16em] text-white/40 uppercase">
+                    Company Name
+                  </p>
+                  <p className="mt-0.5 truncate text-sm font-semibold tracking-wide text-white uppercase">
+                    {item.company}
+                  </p>
+                </div>
+                <div className="shrink-0 text-right">
+                  <p className="text-[8px] font-medium tracking-[0.16em] text-white/40 uppercase">
+                    Valid Thru
+                  </p>
+                  <p className="mt-0.5 font-mono text-sm font-semibold tracking-wider text-white">
+                    {item.duration}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-2.5 text-center text-[8px] tracking-[0.14em] text-white/30 uppercase">
+                Tap card to view details
+              </p>
+            </div>
+          </div>
+
+          {/* Back — credit card reverse */}
+          <div className="flip-card-face flip-card-face--back credit-card-face border border-white/[0.12] bg-[#080c16]">
+            <div className="pointer-events-none absolute top-5 right-0 left-0 h-10 bg-gradient-to-b from-[#1a1a1a] to-[#0d0d0d]" aria-hidden />
+            <div className="pointer-events-none absolute top-[3.25rem] right-6 left-6 h-7 rounded bg-[#e8e4dc]/90" aria-hidden>
+              <p className="px-2 pt-1.5 font-mono text-[7px] tracking-widest text-[#666] uppercase">
+                Authorized Signature
+              </p>
+            </div>
+
+            <CardTexture id={item.id + 100} variant={item.variant} />
+            <CardEffects />
+
+            <div className="flip-card-content flex h-full flex-col overflow-hidden px-5 pt-[4.5rem] pb-3 md:px-6">
+              <div className="shrink-0 flex items-center gap-2 border-b border-white/[0.08] pb-2">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                  <Building2 className="h-3.5 w-3.5 text-[var(--accent-yellow)]" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[10px] font-semibold text-white">{item.company}</p>
+                  <p className="flex items-center gap-1 text-[8px] text-violet-300/80">
+                    <Sparkles className="h-2.5 w-2.5" />
+                    {item.duration}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-1.5 shrink-0 text-[9px] font-semibold tracking-[0.12em] text-[var(--accent-yellow)] uppercase">
+                {item.title}
+              </p>
+
+              <div className="flip-card-back-scroll mt-1.5">
+                <p className="mb-1 text-[7px] font-medium tracking-[0.12em] text-white/40 uppercase">
+                  Responsibilities
+                </p>
+                <ul className="space-y-0.5">
+                  {visibleResponsibilities.map((point) => (
+                    <li key={point} className="flex gap-1 text-[9px] leading-snug text-white/75">
+                      <CheckCircle2 className="mt-0.5 h-2.5 w-2.5 shrink-0 text-violet-400/80" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-2 mb-1 text-[7px] font-medium tracking-[0.12em] text-white/40 uppercase">
+                  Tech Stack
+                </p>
+                <div className="flex max-h-[42px] flex-wrap gap-1 overflow-hidden">
+                  {visibleTech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-violet-400/20 bg-violet-500/10 px-1.5 py-0.5 text-[8px] font-medium leading-none text-violet-200/90"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <p className="mt-1.5 shrink-0 flex items-center justify-center gap-1 pt-1 text-[7px] tracking-wide text-white/35 uppercase">
+                <RotateCcw className="h-2.5 w-2.5" />
+                Tap to flip back
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+export default function ExperienceSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        document.documentElement.toggleAttribute("data-experience-view", entry.isIntersecting);
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      document.documentElement.removeAttribute("data-experience-view");
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="experience"
+      className="experience-section relative min-h-screen overflow-hidden border-t border-[var(--border)] pt-[90px] pb-[160px]"
+    >
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: "linear-gradient(180deg, #05060A 0%, #070711 50%, #05060A 100%)",
+        }}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-dot-grid opacity-35" />
+      <div className="pointer-events-none absolute top-1/4 -left-28 h-96 w-96 rounded-full bg-violet-600/10 blur-[110px]" />
+      <div className="pointer-events-none absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-blue-600/10 blur-[100px]" />
+
+      <motion.h2
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.45 }}
+        className="relative z-10 px-6 text-center text-[clamp(2.75rem,9vw,5.5rem)] leading-[0.95] font-bold tracking-tight text-[var(--text-primary)]"
+      >
+        Experience
+      </motion.h2>
+
+      <p className="relative z-10 mt-3 text-center text-xs text-[var(--text-muted)] md:text-sm">
+        Click or tap a card to flip and explore details
+      </p>
+
+      <div className="relative z-10 mx-auto mt-10 w-full max-w-[1100px] px-4 md:mt-12 lg:mt-14">
+        <div className="flex min-h-[315px] flex-col items-center justify-center gap-8 md:flex-row md:items-stretch">
+          {experience.map((item, i) => (
+            <FlipExperienceCard key={item.id} item={item} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
