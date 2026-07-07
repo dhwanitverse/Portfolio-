@@ -39,41 +39,38 @@ export const footerSocials = [
   { name: "WhatsApp", href: personalInfo.whatsapp, icon: "whatsapp" as const },
 ];
 
-export const techMarquee = [
-  "JavaScript",
-  "TypeScript",
-  "Python",
-  "SQL",
-  "React",
-  "Next.js",
-  "React Native",
-  "FastAPI",
-  "Node.js",
-  "Express.js",
-  "MongoDB",
-  "PostgreSQL",
-  "Redis",
-  "Qdrant",
-  "SQLAlchemy",
-  "Tailwind CSS",
-  "Docker",
-  "Git",
-  "GitHub",
-  "Google Cloud",
-  "Vercel",
-  "Render",
-  "OpenAI",
-  "Gemini",
-  "Claude",
-  "LangChain",
-  "RAG",
-  "AI Agents",
-];
+export const techStackCategories = [
+  {
+    label: "Languages",
+    items: ["JavaScript", "TypeScript", "Python", "SQL"],
+  },
+  {
+    label: "Frontend",
+    items: ["React", "Next.js", "React Native", "Tailwind CSS"],
+  },
+  {
+    label: "Backend",
+    items: ["FastAPI", "Node.js", "Express.js", "SQLAlchemy"],
+  },
+  {
+    label: "Database & Cache",
+    items: ["MongoDB", "PostgreSQL", "Redis", "Qdrant"],
+  },
+  {
+    label: "AI & ML",
+    items: ["OpenAI", "Gemini", "Claude", "LangChain", "RAG", "AI Agents"],
+  },
+  {
+    label: "DevOps & Cloud",
+    items: ["Docker", "Git", "GitHub", "Google Cloud", "Vercel", "Render"],
+  },
+] as const;
+
+export const techMarquee = techStackCategories.flatMap((category) => category.items);
 
 export const rotatingWords = [
   "AI agents",
   "automation",
-  "UI / UX",
   "RAG systems",
   "performance",
 ];
