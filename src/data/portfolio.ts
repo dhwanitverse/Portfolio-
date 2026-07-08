@@ -42,27 +42,53 @@ export const footerSocials = [
 export const techStackCategories = [
   {
     label: "Languages",
-    items: ["JavaScript", "TypeScript", "Python", "SQL"],
+    items: ["JavaScript", "TypeScript", "Python", "Java", "Kotlin", "HTML", "CSS", "SQL"],
   },
   {
     label: "Frontend",
-    items: ["React", "Next.js", "React Native", "Tailwind CSS"],
+    items: ["React.js", "Next.js", "React Native", "Tailwind CSS"],
   },
   {
     label: "Backend",
-    items: ["FastAPI", "Node.js", "Express.js", "SQLAlchemy"],
+    items: ["FastAPI", "Node.js", "Express.js", "REST APIs", "Webhooks", "SQLAlchemy"],
   },
   {
     label: "Database & Cache",
     items: ["MongoDB", "PostgreSQL", "Redis", "Qdrant"],
   },
   {
-    label: "AI & ML",
-    items: ["OpenAI", "Gemini", "Claude", "LangChain", "RAG", "AI Agents"],
+    label: "AI & Automation",
+    items: [
+      "AI Chatbots",
+      "Prompt Engineering",
+      "OpenAI API",
+      "Gemini API",
+      "OpenAI",
+      "Gemini",
+      "Claude",
+      "LangChain",
+      "RAG",
+      "AI Agents",
+      "Workflow Automation",
+      "Zoho Flow",
+      "Zoho Client Scripts",
+      "Bubble.io",
+    ],
   },
   {
-    label: "DevOps & Cloud",
-    items: ["Docker", "Git", "GitHub", "Google Cloud", "Vercel", "Render"],
+    label: "Tools & Platforms",
+    items: [
+      "Git",
+      "GitHub",
+      "Postman",
+      "Android Studio",
+      "VS Code",
+      "Render",
+      "Arduino IDE",
+      "Docker",
+      "Google Cloud",
+      "Vercel",
+    ],
   },
 ] as const;
 
