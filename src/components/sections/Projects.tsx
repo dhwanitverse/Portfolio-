@@ -1,195 +1,174 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Link from "next/link";
+import React, { MouseEvent } from "react";
+import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 
 type MinimalProject = {
   id: string;
   title: string;
-  url: string;
+  subtitle: string;
   href: string;
-  icon: string;
-  logo?: string;
-  iconGradient: string;
-  iconGlow: string;
+  logo: string;
 };
 
 const projects: MinimalProject[] = [
   {
     id: "friday-ai",
     title: "Friday AI",
-    url: "",
+    subtitle: "Personal AI Operating System",
     href: "#",
-    icon: "F",
     logo: "/logos/friday_ai.png",
-    iconGradient: "linear-gradient(145deg, rgba(139,92,246,0.92), rgba(59,130,246,0.92))",
-    iconGlow: "0 10px 22px rgba(6,10,20,0.45), 0 0 22px rgba(129,140,248,0.35)",
   },
   {
     id: "foundit",
     title: "FoundIt",
-    url: "",
+    subtitle: "AI Lost & Found Matching Platform",
     href: "#",
-    icon: "F",
     logo: "/logos/foundit.png",
-    iconGradient: "linear-gradient(145deg, rgba(34,211,238,0.92), rgba(59,130,246,0.9))",
-    iconGlow: "0 10px 22px rgba(6,10,20,0.45), 0 0 20px rgba(34,211,238,0.32)",
   },
   {
     id: "storepilot",
     title: "StorePilot",
-    url: "",
+    subtitle: "AI Retail Management System",
     href: "#",
-    icon: "S",
     logo: "/logos/storepilot.png",
-    iconGradient: "linear-gradient(145deg, rgba(56,189,248,0.92), rgba(99,102,241,0.9))",
-    iconGlow: "0 10px 22px rgba(6,10,20,0.45), 0 0 20px rgba(96,165,250,0.3)",
   },
   {
     id: "neuralwire",
     title: "NeuralWire",
-    url: "",
+    subtitle: "AI & Technology Intelligence Platform",
     href: "#",
-    icon: "N",
     logo: "/logos/neuralwire.png",
-    iconGradient: "linear-gradient(145deg, rgba(232,121,249,0.88), rgba(59,130,246,0.9))",
-    iconGlow: "0 10px 22px rgba(6,10,20,0.45), 0 0 20px rgba(196,181,253,0.32)",
   },
   {
     id: "movies-website",
     title: "Movies Website",
-    url: "",
+    subtitle: "Netflix Clone",
     href: "#",
-    icon: "M",
     logo: "/logos/movies.png",
-    iconGradient: "linear-gradient(145deg, rgba(239,68,68,0.92), rgba(185,28,28,0.92))",
-    iconGlow: "0 10px 22px rgba(6,10,20,0.45), 0 0 22px rgba(239,68,68,0.35)",
   },
   {
     id: "modern-curator",
     title: "Modern Curator",
-    url: "",
+    subtitle: "Bookstore Website",
     href: "#",
-    icon: "B",
     logo: "/logos/bookstore.png",
-    iconGradient: "linear-gradient(145deg, rgba(245,158,11,0.92), rgba(217,119,6,0.92))",
-    iconGlow: "0 10px 22px rgba(6,10,20,0.45), 0 0 22px rgba(245,158,11,0.35)",
   },
 ];
 
 function ProjectCard({ project, index }: { project: MinimalProject; index: number }) {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  function handleMouseMove({ currentTarget, clientX, clientY }: MouseEvent) {
+    const { left, top } = currentTarget.getBoundingClientRect();
+    mouseX.set(clientX - left);
+    mouseY.set(clientY - top);
+  }
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.35, delay: index * 0.04 }}
-      className="group/project relative"
+      className="group/card relative"
     >
-      <div
-        className="pointer-events-none absolute bottom-[-10px] right-[-10px] -z-10 h-[84%] w-[94%] rounded-[24px] border border-indigo-500/20 bg-indigo-500/10 opacity-0 transition-all duration-[280ms] ease-out group-hover/project:translate-x-0.5 group-hover/project:translate-y-0.5 group-hover/project:opacity-100"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute bottom-[-18px] right-[-18px] -z-20 h-[76%] w-[89%] rounded-[24px] border border-cyan-500/20 bg-cyan-500/10 opacity-0 transition-all duration-[280ms] ease-out group-hover/project:translate-x-1 group-hover/project:translate-y-1 group-hover/project:opacity-100"
-        aria-hidden
-      />
-
-      <Link
-        href={project.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group/card relative block cursor-pointer rounded-[24px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080d17]"
-      >
         <div
-          className="pointer-events-none absolute -inset-px rounded-[25px] opacity-0 blur-[2px] transition-opacity duration-[280ms] ease-out group-hover/card:opacity-100 group-focus-visible/card:opacity-100"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(129,140,248,0.34), rgba(34,211,238,0.3), rgba(59,130,246,0.34))",
-          }}
-        />
-        <div className="pointer-events-none absolute inset-[2px] rounded-[22px] opacity-0 transition-opacity duration-[280ms] ease-out group-hover/card:opacity-100 group-focus-visible/card:opacity-100 bg-gradient-to-br from-indigo-500/10 via-cyan-500/10 to-blue-500/10" />
-
-        <div
-          className="relative flex h-[128px] items-center gap-6 overflow-hidden rounded-[24px] border border-white/10 bg-[#0a0f1c] px-8 py-7 transition-all duration-[280ms] ease-out will-change-transform group-hover/card:-translate-y-0.5 group-focus-visible/card:-translate-y-0.5"
-          style={{
-            boxShadow: "0 14px 0 rgba(0,0,0,0.2), 0 16px 28px rgba(10,16,30,0.2)",
-          }}
+          onMouseMove={handleMouseMove}
+          className="relative flex h-[110px] md:h-[120px] items-center gap-5 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] px-5 sm:px-6 transition-all duration-[350ms] ease-out will-change-transform hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[var(--border-light)] hover:bg-[var(--bg-elevated)] hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)]"
         >
-          <div className="pointer-events-none absolute inset-0 bg-dot-grid opacity-[0.06]" aria-hidden />
-          <div
-            className="pointer-events-none absolute inset-0 rounded-[24px] opacity-0 transition-opacity duration-[280ms] ease-out group-hover/card:opacity-100 group-focus-visible/card:opacity-100"
+          {/* Mouse-tracking yellow radial glow */}
+          <motion.div
+            className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
             style={{
-              boxShadow:
-                "0 22px 40px rgba(2,8,20,0.26), 0 0 0 1px rgba(99,102,241,0.24), 0 0 28px rgba(34,211,238,0.24)",
+              background: useMotionTemplate`
+                radial-gradient(
+                  400px circle at ${mouseX}px ${mouseY}px,
+                  rgba(255, 222, 89, 0.06),
+                  transparent 80%
+                )
+              `,
             }}
           />
 
+          {/* Border highlight sweep following mouse */}
+          <motion.div
+            className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
+            style={{
+              background: useMotionTemplate`
+                radial-gradient(
+                  200px circle at ${mouseX}px ${mouseY}px,
+                  rgba(255, 222, 89, 0.45),
+                  transparent 80%
+                )
+              `,
+              WebkitMaskImage: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+              WebkitMaskComposite: "xor",
+              maskComposite: "exclude",
+              padding: "1px",
+            }}
+          />
+
+          {/* Subtle dot grid */}
+          <div className="pointer-events-none absolute inset-0 bg-dot-grid opacity-[0.04]" aria-hidden />
+
+          {/* Logo Container */}
           <div
-            className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-[18px] border border-white/20 text-[1.35rem] font-bold text-white transition-all duration-[280ms] ease-out group-hover/card:scale-[1.025] group-focus-visible/card:scale-[1.025] overflow-hidden"
-            style={{ background: project.iconGradient, boxShadow: project.iconGlow }}
+            className="relative z-10 flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] transition-all duration-[350ms] ease-out group-hover/card:scale-[1.08] group-hover/card:-translate-y-0.5 group-hover/card:border-[var(--accent-yellow)]/40 group-hover/card:shadow-[0_0_22px_rgba(255,222,89,0.25)] overflow-hidden"
             aria-hidden
           >
-            {project.logo ? (
-              <Image src={project.logo} alt={project.title} fill className="object-cover" />
-            ) : (
-              project.icon
-            )}
+            <Image src={project.logo} alt={project.title} fill className="object-cover" />
           </div>
 
+          {/* Title */}
           <div className="relative z-10 min-w-0 flex-1">
-            <h3 className="truncate text-[1.05rem] font-semibold text-slate-200 transition-colors duration-[280ms] ease-out group-hover/card:text-white group-focus-visible/card:text-white">
+            <h3 className="truncate text-[1rem] font-semibold text-[var(--text-primary)] tracking-wide transition-colors duration-300 group-hover/card:text-white">
               {project.title}
             </h3>
-            <p className="mt-1 truncate font-mono text-xs text-cyan-400 transition-colors duration-[280ms] ease-out group-hover/card:text-cyan-300 group-focus-visible/card:text-cyan-300">
-              {project.url}
+            <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--text-muted)]">
+              {project.subtitle}
             </p>
           </div>
-
-          <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-[280ms] ease-out group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:text-white group-focus-visible/card:translate-x-0.5 group-focus-visible/card:-translate-y-0.5 group-focus-visible/card:text-white" />
         </div>
-      </Link>
     </motion.article>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative overflow-hidden border-t border-[var(--border)] py-[140px]">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: "linear-gradient(180deg, #05070c 0%, #060a12 52%, #05070c 100%)",
-        }}
-      />
-      <div className="pointer-events-none absolute inset-0 opacity-28 [background-size:18px_18px] [background-image:radial-gradient(circle,_rgba(148,163,184,0.22)_1px,_transparent_1px)]" />
-      <div className="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-violet-500/10 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-1/4 right-0 h-72 w-72 rounded-full bg-cyan-500/10 blur-[110px]" />
+    <section id="projects" className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg-secondary)]">
+      <div className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
 
-      <div className="relative z-10 mx-auto max-w-[1200px] px-6">
+        {/* Section label */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.42 }}
-          className="mx-auto max-w-3xl text-center"
+          className="mb-10 md:mb-12"
         >
-          <h2 className="text-[clamp(2.8rem,8vw,5.2rem)] font-bold tracking-tight text-white">Projects</h2>
+          <div className="mb-3 flex items-center gap-2.5">
+            <span className="h-2 w-2 rounded-full bg-[var(--accent-yellow)] shadow-[0_0_10px_rgba(255,222,89,0.45)]" />
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--text-muted)]">
+              Projects
+            </span>
+          </div>
+          <h2 className="text-[clamp(1.8rem,5vw,2.8rem)] font-bold tracking-tight text-[var(--text-primary)]">
+            Things I&apos;ve built
+          </h2>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
+            A selection of products and tools I&apos;ve engineered — from AI systems to full-stack platforms.
+          </p>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-30px" }}
-          transition={{ duration: 0.42, delay: 0.06 }}
-          className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3"
-        >
+        {/* Grid */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
