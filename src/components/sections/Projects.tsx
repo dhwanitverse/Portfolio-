@@ -10,7 +10,7 @@ import {
   Sprout,
   ShieldAlert,
   ShoppingBasket,
-  BookOpen,
+  Ticket,
   SearchCheck,
 } from "lucide-react";
 
@@ -24,6 +24,8 @@ type Project = {
   accentColor: string;
   glowColor: string;
   featured?: boolean;
+  liveUrl?: string;
+  previewImage?: string;
 };
 
 const projects: Project[] = [
@@ -39,14 +41,16 @@ const projects: Project[] = [
     featured: true,
   },
   {
-    id: "durga",
-    title: "DURGA",
-    subtitle: "Women Safety Application",
+    id: "venuza",
+    title: "VENUZA",
+    subtitle: "Full-Stack Event Booking Platform",
     description:
-      "Flutter mobile app for a women-safety and emergency-assistance solution, built for Smart India Hackathon (SIH).",
-    tech: ["Flutter"],
-    accentColor: "#a855f7",
-    glowColor: "rgba(168,85,247,0.25)",
+      "Modern event discovery and digital ticketing platform for concerts, conferences, sports, and theatre events with live seat availability, wishlist management, digital QR/barcode passes, and membership tiers.",
+    tech: ["React", "Vite", "REST API", "MongoDB"],
+    accentColor: "#ef4444",
+    glowColor: "rgba(239,68,68,0.25)",
+    liveUrl: "https://event-booking-hazel.vercel.app/",
+    previewImage: "/projects/venuza/hero.png",
   },
   {
     id: "storepilot",
@@ -59,14 +63,14 @@ const projects: Project[] = [
     glowColor: "rgba(245,158,11,0.25)",
   },
   {
-    id: "book-store",
-    title: "Book Store",
-    subtitle: "Full Stack Application",
+    id: "durga",
+    title: "DURGA",
+    subtitle: "Women Safety Application",
     description:
-      "Full-stack bookstore app where users can explore, search, and purchase books.",
-    tech: [],
-    accentColor: "#ef4444",
-    glowColor: "rgba(239,68,68,0.25)",
+      "Flutter mobile app for a women-safety and emergency-assistance solution, built for Smart India Hackathon (SIH).",
+    tech: ["Flutter"],
+    accentColor: "#a855f7",
+    glowColor: "rgba(168,85,247,0.25)",
   },
   {
     id: "foundit",
@@ -85,9 +89,9 @@ const projectIcons: Record<
   React.ComponentType<{ className?: string; style?: React.CSSProperties }>
 > = {
   bhumi: Sprout,
-  durga: ShieldAlert,
+  venuza: Ticket,
   storepilot: ShoppingBasket,
-  "book-store": BookOpen,
+  durga: ShieldAlert,
   foundit: SearchCheck,
 };
 
@@ -145,22 +149,19 @@ function StorePilotPattern({ color }: { color: string }) {
   );
 }
 
-function BookStorePattern({ color }: { color: string }) {
-  const spines = [
-    { x: 30, w: 16, h: 95 }, { x: 50, w: 14, h: 78 }, { x: 68, w: 18, h: 110 },
-    { x: 90, w: 15, h: 84 }, { x: 109, w: 20, h: 102 }, { x: 133, w: 14, h: 72 },
-  ];
+function VenuzaPattern({ color }: { color: string }) {
   return (
     <svg className="absolute inset-0 h-full w-full" viewBox="0 0 330 300" preserveAspectRatio="xMidYMid slice" fill="none">
-      <line x1="20" y1="245" x2="310" y2="245" stroke={color} strokeWidth="2" opacity={0.13} strokeLinecap="round" />
-      {spines.map(({ x, w, h }, i) => (
-        <g key={i} opacity={0.1 + (i % 3) * 0.03}>
-          <rect x={x} y={245 - h} width={w} height={h} rx="2" stroke={color} strokeWidth="1.2" fill={color} fillOpacity={0.05} />
-          <line x1={x + 4} y1={245 - h + 11} x2={x + w - 4} y2={245 - h + 11} stroke={color} strokeWidth="0.8" opacity={0.6} />
-        </g>
+      <rect x="35" y="135" width="160" height="92" rx="10" stroke={color} strokeWidth="1.2" fill={color} fillOpacity={0.04} opacity={0.14} />
+      <line x1="145" y1="135" x2="145" y2="227" stroke={color} strokeWidth="1" strokeDasharray="4 4" opacity={0.14} />
+      {[150, 162, 174, 186, 198].map((y, i) => (
+        <line key={i} x1="50" y1={y} x2={125 - (i % 2) * 20} y2={y} stroke={color} strokeWidth="1.5" opacity={0.12} strokeLinecap="round" />
       ))}
-      <path d="M235 65 Q260 55 285 65 L285 130 Q260 120 235 130 Z" stroke={color} strokeWidth="1.2" opacity={0.12} />
-      <line x1="260" y1="57" x2="260" y2="128" stroke={color} strokeWidth="1" opacity={0.09} />
+      {[155, 161, 167, 173, 179, 185, 191].map((y, i) => (
+        <line key={i} x1="157" y1={y} x2="182" y2={y} stroke={color} strokeWidth={i % 2 === 0 ? "2" : "1"} opacity={0.14} />
+      ))}
+      <circle cx="265" cy="75" r="28" stroke={color} strokeWidth="1" opacity={0.1} />
+      <circle cx="265" cy="75" r="14" stroke={color} strokeWidth="1.2" opacity={0.14} />
     </svg>
   );
 }
@@ -188,9 +189,9 @@ function FoundItPattern({ color }: { color: string }) {
 
 const patternMap: Record<string, React.ComponentType<{ color: string }>> = {
   bhumi: BhumiPattern,
-  durga: DurgaPattern,
+  venuza: VenuzaPattern,
   storepilot: StorePilotPattern,
-  "book-store": BookStorePattern,
+  durga: DurgaPattern,
   foundit: FoundItPattern,
 };
 
@@ -249,13 +250,22 @@ function ProjectDetail({
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
-        <p className="mt-4 flex-1 text-[11.5px] leading-relaxed text-white/65">
+        {project.previewImage && (
+          <div className="mt-3 overflow-hidden rounded-lg border border-white/10 bg-black/40">
+            <img
+              src={project.previewImage}
+              alt={`${project.title} preview`}
+              className="h-24 w-full object-cover object-top"
+            />
+          </div>
+        )}
+        <p className="mt-3 flex-1 text-[11px] leading-relaxed text-white/65">
           {project.description}
         </p>
         {project.tech.length > 0 && (
-          <div className="mt-4">
+          <div className="mt-3">
             <p
-              className="mb-2 font-mono text-[8px] font-medium uppercase tracking-[0.15em]"
+              className="mb-1.5 font-mono text-[8px] font-medium uppercase tracking-[0.15em]"
               style={{ color: project.accentColor + "aa" }}
             >
               Stack
@@ -275,6 +285,23 @@ function ProjectDetail({
                 </span>
               ))}
             </div>
+          </div>
+        )}
+        {project.liveUrl && (
+          <div className="mt-3 pt-2 border-t border-white/[0.08]">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-medium text-white transition-opacity hover:opacity-90"
+              style={{
+                background: project.accentColor + "25",
+                border: `1px solid ${project.accentColor}55`,
+              }}
+            >
+              Live Demo
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
           </div>
         )}
       </div>

@@ -117,7 +117,7 @@ export const terminalLines = [
   { type: "prompt", text: "$ cat role.txt" },
   { type: "output", text: "Full Stack Developer | AI Enthusiast | Content Creator" },
   { type: "prompt", text: "$ ls projects/" },
-  { type: "output", text: "bhumi  durga  storepilot  bookstore  foundit" },
+  { type: "output", text: "bhumi  venuza  storepilot  durga  foundit" },
   { type: "prompt", text: "$ echo $ACHIEVEMENT" },
   { type: "output", text: "Top 10 Finalist @ TetraTHON 2026 🏆" },
 ];
@@ -138,14 +138,14 @@ export const projects = [
   },
   {
     id: 2,
-    title: "DURGA",
-    category: "Women Safety Application",
+    title: "VENUZA",
+    category: "Full-Stack Event Booking Platform",
     description:
-      "Flutter mobile app for a women-safety and emergency-assistance solution, built for Smart India Hackathon (SIH).",
-    tech: ["Flutter"],
+      "A modern event discovery and digital ticketing platform that allows users to discover concerts, conferences, sports and entertainment events, check ticket availability, and book digital passes through an intuitive interface.",
+    tech: ["React", "Vite", "REST API", "MongoDB"],
     url: "",
-    liveUrl: "",
-    color: "#a855f7",
+    liveUrl: "https://event-booking-hazel.vercel.app/",
+    color: "#ef4444",
   },
   {
     id: 3,
@@ -160,14 +160,14 @@ export const projects = [
   },
   {
     id: 4,
-    title: "Book Store",
-    category: "Full Stack Application",
+    title: "DURGA",
+    category: "Women Safety Application",
     description:
-      "Full-stack bookstore app where users can explore, search, and purchase books.",
-    tech: [],
+      "Flutter mobile app for a women-safety and emergency-assistance solution, built for Smart India Hackathon (SIH).",
+    tech: ["Flutter"],
     url: "",
     liveUrl: "",
-    color: "#ef4444",
+    color: "#a855f7",
   },
   {
     id: 5,
