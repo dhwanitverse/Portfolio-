@@ -102,14 +102,23 @@ export default function Hero() {
               {heroIntro}
             </p>
 
-            <h2 className="mt-6 text-2xl font-bold leading-tight text-[var(--text-primary)] sm:mt-8 sm:text-3xl md:text-4xl lg:text-[2.75rem]">
-              {personalInfo.title},
-            </h2>
+            <div className="mt-6 border-l-2 border-[var(--accent-yellow)] pl-4 sm:mt-8">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-base font-semibold tracking-tight text-white sm:text-lg">
+                {personalInfo.title.split(" | ").map((role, i, arr) => (
+                  <span key={role} className="inline-flex items-center gap-3">
+                    <span>{role}</span>
+                    {i < arr.length - 1 && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-yellow)] shadow-[0_0_8px_rgba(255,222,89,0.7)]" />
+                    )}
+                  </span>
+                ))}
+              </div>
+            </div>
 
             <p className="mt-6 text-lg leading-relaxed text-[var(--text-secondary)] md:text-xl">
-              specialized in building intelligent, scalable products
+              Specialized in building intelligent, scalable products
               <br className="hidden sm:block" />
-              {" "}that prioritizes{" "}
+              {" "}that prioritize{" "}
               <span className="highlight-yellow inline-block min-w-[150px] font-semibold">
                 {displayText}
                 <span className="cursor-blink ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-[#0a0a0b]" />

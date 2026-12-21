@@ -2,9 +2,10 @@ export const personalInfo = {
   name: "Dhwanit Prajapati",
   firstName: "Dhwanit",
   lastName: "Prajapati",
-  title: "AI Engineer | Full Stack Software Engineer",
+  title:
+    "Computer Science Engineering Student | Full Stack Developer | AI Engineering Enthusiast | Content Creator",
   tagline:
-    "Building production-grade AI systems and modern full-stack applications.",
+    "B.Tech CSE (Data Science) · SAL College of Engineering, Ahmedabad · 2025–2027 (Pursuing)",
   email: "dhwanit006@gmail.com",
   location: "Ahmedabad, India",
   resumeUrl: "#",
@@ -42,54 +43,57 @@ export const footerSocials = [
 export const techStackCategories = [
   {
     label: "Languages",
-    items: ["JavaScript", "TypeScript", "Python", "Java", "Kotlin", "HTML", "CSS", "SQL"],
+    items: ["C", "C++", "Java", "JavaScript", "TypeScript", "Python"],
   },
   {
-    label: "Frontend",
-    items: ["React.js", "Next.js", "React Native", "Tailwind CSS"],
+    label: "Frontend & Mobile",
+    items: [
+      "React.js",
+      "Next.js",
+      "React Native",
+      "Flutter",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+    ],
   },
   {
-    label: "Backend",
-    items: ["FastAPI", "Node.js", "Express.js", "REST APIs", "Webhooks", "SQLAlchemy"],
+    label: "Backend & APIs",
+    items: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
   },
   {
-    label: "Database & Cache",
-    items: ["MongoDB", "PostgreSQL", "Redis", "Qdrant"],
+    label: "Databases",
+    items: ["PostgreSQL", "MongoDB", "Supabase", "Firebase"],
   },
   {
     label: "AI & Automation",
     items: [
-      "AI Chatbots",
-      "OpenAI",
-      "Gemini",
-      "Claude",
+      "AI",
+      "Machine Learning",
+      "Deep Learning",
+      "Generative AI",
+      "LLMs",
       "LangChain",
       "RAG",
-      "AI Agents",
-      "Workflow Automation",
-    ],
-  },
-  {
-    label: "Low-Code / No-Code",
-    items: [
+      "AI Automation",
+      "Zoho CRM",
       "Zoho Flow",
-      "Zoho Client Scripts",
-      "Bubble.io",
+      "Zoho Chatbot",
+      "Deluge",
     ],
   },
   {
-    label: "Tools & Platforms",
+    label: "Tools",
     items: [
       "Git",
       "GitHub",
-      "Postman",
-      "Android Studio",
-      "VS Code",
-      "Render",
-      "Arduino IDE",
       "Docker",
-      "Google Cloud",
-      "Vercel",
+      "Linux",
+      "Postman",
+      "Figma",
+      "Cursor",
+      "Claude",
+      "Jupyter Notebook",
     ],
   },
 ] as const;
@@ -97,102 +101,110 @@ export const techStackCategories = [
 export const techMarquee = techStackCategories.flatMap((category) => category.items);
 
 export const rotatingWords = [
-  "AI agents",
+  "full-stack apps",
+  "mobile apps",
+  "AI systems",
   "automation",
-  "RAG systems",
-  "performance",
 ];
 
 export const heroIntro =
-  "Hey, I'm Dhwanit Prajapati, an AI Engineer and Full Stack Developer. I build production-grade generative AI systems, multi-agent workflows, RAG pipelines, and modern web applications using React, Next.js, FastAPI, Node.js, and PostgreSQL.";
+  "Hey, I'm Dhwanit Prajapati — a CSE (Data Science) student at SAL College of Engineering, Ahmedabad (B.Tech 2025–2027, currently pursuing). I build full-stack web and mobile applications, AI-powered systems, and digital content. Currently working with React, Next.js, Flutter, FastAPI, and Generative AI.";
 
 export const terminalLines = [
-  { type: "system", text: "Last login: Tue Jul  7 10:00:00 on console" },
+  { type: "system", text: "Last login: Sat Aug  2 10:00:00 on console" },
   { type: "prompt", text: "$ whoami" },
   { type: "output", text: "dhwanit-prajapati" },
   { type: "prompt", text: "$ cat role.txt" },
-  { type: "output", text: "AI Engineer | Full Stack Software Engineer" },
+  { type: "output", text: "Full Stack Developer | AI Enthusiast | Content Creator" },
   { type: "prompt", text: "$ ls projects/" },
-  { type: "output", text: "friday-ai  stocksathi  neuralwire  inferno" },
-  { type: "prompt", text: "$ echo $STATUS" },
-  { type: "output", text: "Building production-grade AI systems and apps..." },
+  { type: "output", text: "bhumi  durga  storepilot  bookstore  foundit" },
+  { type: "prompt", text: "$ echo $ACHIEVEMENT" },
+  { type: "output", text: "Top 10 Finalist @ TetraTHON 2026 🏆" },
 ];
 
+// ─── Projects (reference data — UI renders from Projects.tsx) ─────────────────
 export const projects = [
   {
     id: 1,
-    title: "Friday AI",
-    category: "Personal AI OS",
+    title: "Bhumi",
+    category: "AgriTech Application",
     description:
-      "Architected a production-oriented AI operating system with a multi-agent system, RAG pipelines, vector memory, and real-time UX via SSE and WebSockets.",
-    tech: ["Next.js 15", "FastAPI", "Python", "PostgreSQL", "Qdrant", "Redis"],
+      "Farmer-focused app that helps farmers manage their crops and identify crop damage through a crop detection system. Built for TetraTHON 2026 — reached the Top 10 finalists.",
+    tech: ["Flutter", "Python", "Supabase"],
     url: "",
     liveUrl: "",
-    color: "#8b5cf6",
+    color: "#10b981",
     featured: true,
   },
   {
     id: 2,
-    title: "FoundIt",
-    category: "Lost & Found Platform",
+    title: "DURGA",
+    category: "Women Safety Application",
     description:
-      "Built an AI-powered platform matching item reports with recovered items in real time using a responsive frontend and a custom matching algorithm.",
+      "Flutter mobile app for a women-safety and emergency-assistance solution, built for Smart India Hackathon (SIH).",
+    tech: ["Flutter"],
+    url: "",
+    liveUrl: "",
+    color: "#a855f7",
+  },
+  {
+    id: 3,
+    title: "StorePilot",
+    category: "Grocery Store Management System",
+    description:
+      "Business and inventory management app for grocery shopkeepers. Features inventory management, monthly sales analytics, expiry tracking, invoice generation, customer Khata management, and a Store Copilot assistant.",
+    tech: ["MongoDB"],
+    url: "",
+    liveUrl: "",
+    color: "#f59e0b",
+  },
+  {
+    id: 4,
+    title: "Book Store",
+    category: "Full Stack Application",
+    description:
+      "Full-stack bookstore app where users can explore, search, and purchase books.",
+    tech: [],
+    url: "",
+    liveUrl: "",
+    color: "#ef4444",
+  },
+  {
+    id: 5,
+    title: "FoundIt",
+    category: "AI Lost & Found Platform",
+    description:
+      "Responsive frontend for a lost-and-found platform that helps students recover lost belongings on campus using an AI-based matching approach.",
     tech: ["React", "TypeScript", "Tailwind CSS", "REST API"],
     url: "",
     liveUrl: "",
     color: "#06b6d4",
   },
-  {
-    id: 3,
-    title: "StorePilot",
-    category: "Retail Management System",
-    description:
-      "Built an AI-powered retail management system covering POS, billing, inventory tracking, invoicing, and reporting for end-to-end store operations.",
-    tech: ["AI", "POS", "Inventory", "Billing"],
-    url: "",
-    liveUrl: "",
-    color: "#10b981",
-  },
-  {
-    id: 4,
-    title: "NeuralWire",
-    category: "Tech Intelligence Platform",
-    description:
-      "Built a premium AI and technology intelligence platform with an AI-inspired storytelling UI, authentication, and an advanced curated dashboard.",
-    tech: ["Next.js", "Express.js", "MongoDB", "Google OAuth"],
-    url: "",
-    liveUrl: "",
-    color: "#f59e0b",
-  },
+  // ── Archived projects — not shown in UI ───────────────────────────────────
+  // { id: 10, title: "Friday AI", category: "Personal AI OS", tech: ["Next.js 15","FastAPI","Python","PostgreSQL","Qdrant","Redis"], url: "", liveUrl: "", color: "#8b5cf6", featured: true },
+  // { id: 11, title: "NeuralWire", category: "Tech Intelligence Platform", tech: ["Next.js","Express.js","MongoDB","Google OAuth"], url: "", liveUrl: "", color: "#f59e0b" },
+  // { id: 12, title: "Movies Website", category: "Netflix Clone", tech: ["React","Tailwind CSS","TMDB API"], url: "", liveUrl: "", color: "#ef4444" },
 ];
 
 export const experience = [
   {
     id: 1,
-    company: "Tectironix",
+    company: "Tectrionix",
     roleLines: ["MERN & AI", "AUTOMATION", "INTERN"],
-    title: "AI Engineer Intern",
-    duration: "2025 – Present",
+    title: "MERN & AI Automation Intern",
+    duration: "14 Mar 2026 – 7 Jul 2026",
     responsibilities: [
-      "Developed AI-powered applications by integrating large language models into production features.",
-      "Built full-stack web applications using MERN and PostgreSQL-based stacks.",
-      "Designed and shipped REST APIs connecting frontend clients to AI services.",
-      "Applied prompt engineering and AI automation to streamline multi-step workflows and improve reliability.",
-      "Collaborated in Agile teams using Git to ship iteratively and maintain code quality.",
+      "Hands-on exposure to Zoho CRM, Zoho Flow, and Zoho Chatbot, learning how business processes become automation solutions.",
+      "Worked with Deluge scripting and Client Scripts on Zoho customization tasks.",
+      "Contributed to website and application development tasks.",
     ],
     techStack: [
-      "FastAPI",
-      "React",
-      "Node.js",
-      "MERN",
-      "PostgreSQL",
-      "Python",
-      "LLMs",
-      "AI Automation",
-      "Prompt Engineering",
-      "Docker",
+      "Zoho CRM",
+      "Zoho Flow",
+      "Zoho Chatbot",
+      "Deluge",
+      "Client Scripts",
       "Git",
-      "OpenAI APIs",
     ],
     variant: "violet" as const,
   },
@@ -218,6 +230,26 @@ export const experience = [
       "AI Automation",
     ],
     variant: "cyan" as const,
+  },
+  {
+    id: 3,
+    company: "TetraTHON 2026",
+    roleLines: ["TOP 10", "FINALIST"],
+    title: "Top 10 Finalist — TetraTHON 2026",
+    duration: "31 Jul – 2 Aug 2026",
+    responsibilities: [
+      "36-Hour Indo-French AI Innovation Sprint hosted by Navrachana University, Vadodara in partnership with ISEN Méditerranée, France.",
+      "Built Bhumi — a farmer-focused AgriTech app for crop management and crop damage detection.",
+      "Reached the Top 10 among all competing teams.",
+      "Hold a participation certificate for this event.",
+    ],
+    techStack: [
+      "Flutter",
+      "Python",
+      "Supabase",
+      "AgriTech",
+    ],
+    variant: "violet" as const,
   },
 ];
 

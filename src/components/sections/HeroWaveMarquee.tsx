@@ -2,40 +2,47 @@
 
 import { techMarquee } from "@/data/portfolio";
 
-/** Gentle vertical offsets — kept small so letters are never clipped */
+/** Gentle vertical offsets for the wave effect */
 const WAVE_A = [0, 2, 4, 5, 4, 2, 0, -2, -4, -5, -4, -2];
 const WAVE_B = [-2, 0, 3, 5, 3, 0, -3, -5, -3, 0, 2, 4];
-const WAVE_A_SM = [0, 1, 2, 3, 2, 1, 0, -1, -2, -3, -2, -1];
-const WAVE_B_SM = [-1, 0, 2, 3, 2, 0, -2, -3, -2, 0, 1, 2];
 
-function MarqueeRow({
+/** One scrolling arm of the X */
+function XArm({
   reverse,
   opacity,
   wave,
-  waveSm,
   speedClass,
-  position,
+  angleDeg,
 }: {
   reverse?: boolean;
   opacity: number;
   wave: number[];
-  waveSm: number[];
   speedClass: string;
-  position: "top" | "bottom";
+  /** Rotation in degrees, e.g. -22 or 22 */
+  angleDeg: number;
 }) {
-  const items = [...techMarquee, ...techMarquee];
+  // Triple items so the track covers the full diagonal at any screen size
+  const items = [...techMarquee, ...techMarquee, ...techMarquee];
 
   return (
+    /*
+     * Outer: centred absolutely, then rotated around that centre.
+     * We set the transform manually so rotation and centering compose correctly.
+     */
     <div
-      className={`hero-marquee-row absolute left-1/2 w-[175%] -translate-x-1/2 overflow-visible sm:w-[155%] md:w-[145%] lg:w-[140%] ${
-        position === "top"
-          ? "top-[22%] -rotate-[9deg] sm:top-[20%] sm:-rotate-[11deg] md:top-[21%] md:-rotate-[13deg] lg:top-[20%] lg:-rotate-[14deg]"
-          : "bottom-[28%] rotate-[9deg] sm:bottom-[26%] sm:rotate-[11deg] md:bottom-[24%] md:rotate-[13deg] lg:bottom-[24%] lg:rotate-[14deg]"
-      }`}
+      className="hero-marquee-row absolute overflow-visible"
+      style={{
+        top: "50%",
+        left: "50%",
+        width: "240%",
+        transform: `translate(-50%, -50%) rotate(${angleDeg}deg)`,
+      }}
     >
       <div className="hero-marquee-mask">
         <div
-          className={`hero-marquee-track flex whitespace-nowrap ${speedClass} ${reverse ? "hero-marquee-reverse" : "hero-marquee-forward"}`}
+          className={`hero-marquee-track flex whitespace-nowrap ${speedClass} ${
+            reverse ? "hero-marquee-reverse" : "hero-marquee-forward"
+          }`}
         >
           {items.map((tech, i) => (
             <span
@@ -43,11 +50,13 @@ function MarqueeRow({
               className="hero-marquee-word mx-3 inline-flex items-center font-mono text-[10px] tracking-wide text-white sm:mx-5 sm:text-[11px] md:mx-8 md:text-[13px] lg:mx-10 lg:text-[14px]"
               style={{
                 ["--wave-y" as string]: `${wave[i % wave.length]}px`,
-                ["--wave-y-sm" as string]: `${waveSm[i % waveSm.length]}px`,
                 opacity,
               }}
             >
-              <span className="mr-1.5 text-[var(--accent-yellow)] sm:mr-2" style={{ opacity: 0.85 }}>
+              <span
+                className="mr-1.5 sm:mr-2"
+                style={{ color: "var(--accent-yellow)", opacity: 0.8 }}
+              >
                 —
               </span>
               {tech}
@@ -65,20 +74,20 @@ export default function HeroWaveMarquee() {
       className="hero-marquee-shell pointer-events-none absolute inset-0 z-0"
       aria-hidden="true"
     >
-      <MarqueeRow
+      {/* Arm 1 (\): top-left → bottom-right */}
+      <XArm
         wave={WAVE_A}
-        waveSm={WAVE_A_SM}
-        opacity={0.2}
+        opacity={0.22}
         speedClass="hero-marquee-speed-a"
-        position="top"
+        angleDeg={-22}
       />
-      <MarqueeRow
+      {/* Arm 2 (/): bottom-left → top-right */}
+      <XArm
         reverse
         wave={WAVE_B}
-        waveSm={WAVE_B_SM}
-        opacity={0.16}
+        opacity={0.18}
         speedClass="hero-marquee-speed-b"
-        position="bottom"
+        angleDeg={22}
       />
     </div>
   );

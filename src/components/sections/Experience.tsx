@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import {
   Building2,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   RotateCcw,
   Sparkles,
 } from "lucide-react";
@@ -395,35 +397,30 @@ function FlipExperienceCard({
 
           {/* Back — credit card reverse */}
           <div className="flip-card-face flip-card-face--back credit-card-face border border-white/[0.12] bg-[#080c16] md:pointer-events-auto">
-            <div className="pointer-events-none absolute top-5 right-0 left-0 h-10 bg-gradient-to-b from-[#1a1a1a] to-[#0d0d0d]" aria-hidden />
-            <div className="pointer-events-none absolute top-[3.25rem] right-6 left-6 h-7 rounded bg-[#e8e4dc]/90" aria-hidden>
-              <p className="px-2 pt-1.5 font-mono text-[7px] tracking-widest text-[#666] uppercase">
-                Authorized Signature
-              </p>
-            </div>
+            <div className="pointer-events-none absolute top-0 right-0 left-0 h-2 bg-gradient-to-r from-violet-500/40 via-cyan-400/40 to-violet-500/40" aria-hidden />
 
             <CardTexture id={item.id + 100} variant={item.variant} />
             <CardEffects />
 
             <div
-              className={`flip-card-content flex h-full flex-col overflow-hidden px-5 pt-[4.5rem] pb-3 md:px-6 ${
+              className={`flip-card-content flex h-full flex-col overflow-hidden px-5 pt-4 pb-3 md:px-6 ${
                 isMobile ? "pointer-events-auto" : ""
               }`}
             >
-              <div className="shrink-0 flex items-center gap-2 border-b border-white/[0.08] pb-2">
+              <div className="shrink-0 flex items-center gap-2.5 border-b border-white/[0.08] pb-2">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
                   <Building2 className="h-3.5 w-3.5 text-[var(--accent-yellow)]" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[10px] font-semibold text-white">{item.company}</p>
-                  <p className="flex items-center gap-1 text-[8px] text-violet-300/80">
+                  <p className="truncate text-xs font-semibold text-white">{item.company}</p>
+                  <p className="flex items-center gap-1 text-[10px] text-violet-300/90">
                     <Sparkles className="h-2.5 w-2.5" />
                     {item.duration}
                   </p>
                 </div>
               </div>
 
-              <p className="mt-1.5 shrink-0 text-[9px] font-semibold tracking-[0.12em] text-[var(--accent-yellow)] uppercase">
+              <p className="mt-2 shrink-0 text-[11px] font-semibold tracking-[0.1em] text-[var(--accent-yellow)] uppercase">
                 {item.title}
               </p>
 
@@ -431,13 +428,13 @@ function FlipExperienceCard({
                 className="flip-card-back-scroll mt-1.5 min-h-0 flex-1"
                 onPointerDown={(e) => e.stopPropagation()}
               >
-                <p className="mb-1 text-[7px] font-medium tracking-[0.12em] text-white/40 uppercase">
+                <p className="mb-1 text-[9px] font-medium tracking-[0.12em] text-white/55 uppercase">
                   Responsibilities
                 </p>
-                <ul className="space-y-0.5">
+                <ul className="space-y-1">
                   {visibleResponsibilities.map((point) => (
-                    <li key={point} className="flex gap-1 text-[9px] leading-snug text-white/75">
-                      <CheckCircle2 className="mt-0.5 h-2.5 w-2.5 shrink-0 text-violet-400/80" />
+                    <li key={point} className="flex gap-1.5 text-[11px] leading-relaxed text-white/85">
+                      <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-violet-400/90" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -445,17 +442,17 @@ function FlipExperienceCard({
               </div>
 
               <div className="mt-2 shrink-0 border-t border-white/[0.08] pt-2">
-                <p className="mb-1.5 text-[7px] font-medium tracking-[0.12em] text-white/40 uppercase">
+                <p className="mb-1.5 text-[9px] font-medium tracking-[0.12em] text-white/55 uppercase">
                   Tech Stack
                 </p>
                 <div
-                  className="flip-card-tech-scroll flex max-h-[72px] flex-wrap gap-1 overflow-y-auto md:max-h-[56px]"
+                  className="flip-card-tech-scroll flex max-h-[72px] flex-wrap gap-1.5 overflow-y-auto md:max-h-[56px]"
                   onPointerDown={(e) => e.stopPropagation()}
                 >
                   {item.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-violet-400/20 bg-violet-500/10 px-1.5 py-0.5 text-[8px] font-medium leading-none text-violet-200/90"
+                      className="rounded-full border border-violet-400/25 bg-violet-500/15 px-2 py-0.5 text-[10px] font-medium leading-none text-violet-100/95"
                     >
                       {tech}
                     </span>
@@ -463,7 +460,7 @@ function FlipExperienceCard({
                 </div>
               </div>
 
-              <p className="mt-1.5 shrink-0 flex items-center justify-center gap-1 pt-1 text-[7px] tracking-wide text-white/35 uppercase">
+              <p className="mt-1.5 shrink-0 flex items-center justify-center gap-1 pt-1 text-[9px] tracking-wide text-white/45 uppercase">
                 <RotateCcw className="h-2.5 w-2.5" />
                 {isMobile ? "Use button below to close" : "Tap to flip back"}
               </p>
@@ -487,6 +484,13 @@ function FlipExperienceCard({
 
 export default function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const slide = (dir: "left" | "right") => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir === "left" ? -532 : 532, behavior: "smooth" });
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -510,7 +514,7 @@ export default function ExperienceSection() {
     <section
       ref={sectionRef}
       id="experience"
-      className="experience-section relative overflow-x-hidden border-t border-[var(--border)] pt-[90px] pb-[160px] md:min-h-screen"
+      className="experience-section relative overflow-hidden border-t border-[var(--border)] py-20 md:py-24"
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -519,29 +523,59 @@ export default function ExperienceSection() {
         }}
       />
       <div className="pointer-events-none absolute inset-0 bg-dot-grid opacity-35" />
-      <div className="pointer-events-none absolute top-1/4 -left-28 h-96 w-96 rounded-full bg-violet-600/10 blur-[110px]" />
-      <div className="pointer-events-none absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-blue-600/10 blur-[100px]" />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle 360px at 8% 30%, rgba(139,92,246,0.1), transparent 70%), radial-gradient(circle 320px at 92% 38%, rgba(37,99,235,0.1), transparent 70%)",
+        }}
+        aria-hidden
+      />
 
-      <motion.h2
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.45 }}
-        className="relative z-10 px-6 text-center text-[clamp(2.75rem,9vw,5.5rem)] leading-[0.95] font-bold tracking-tight text-[var(--text-primary)]"
-      >
-        Experience
-      </motion.h2>
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-6 md:px-8">
+        <div>
+          <motion.h2
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="text-[clamp(2.75rem,9vw,5.5rem)] leading-[0.95] font-bold tracking-tight text-[var(--text-primary)]"
+          >
+            Experience
+          </motion.h2>
 
-      <p className="relative z-10 mt-3 text-center text-xs text-[var(--text-muted)] md:text-sm">
-        Click or tap a card to flip and explore details
-      </p>
-
-      <div className="relative z-10 mx-auto mt-10 w-full max-w-[1100px] px-4 md:mt-12 lg:mt-14">
-        <div className="flex flex-col items-center justify-center gap-8 md:min-h-[315px] md:flex-row md:items-stretch">
-          {experience.map((item, i) => (
-            <FlipExperienceCard key={item.id} item={item} index={i} />
-          ))}
+          <p className="mt-3 text-xs text-[var(--text-muted)] md:text-sm">
+            Click or tap a card to flip and explore details
+          </p>
         </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => slide("left")}
+            aria-label="Previous experience"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-yellow)] hover:text-[var(--accent-yellow)]"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => slide("right")}
+            aria-label="Next experience"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-yellow)] hover:text-[var(--accent-yellow)]"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        className="hide-scrollbar relative z-10 mt-8 flex w-full flex-row flex-nowrap items-stretch gap-8 overflow-x-auto px-6 py-4 md:mt-10 md:px-12 lg:px-20"
+      >
+        {experience.map((item, i) => (
+          <FlipExperienceCard key={item.id} item={item} index={i} />
+        ))}
       </div>
     </section>
   );

@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dhwanit Prajapati | AI Engineer & Full Stack Developer",
+  title: "Dhwanit Prajapati | Full Stack Developer & AI Engineering Enthusiast",
   description:
-    "Portfolio of Dhwanit Prajapati — Building intelligent AI products, modern web apps, and premium digital experiences.",
+    "Portfolio of Dhwanit Prajapati — CSE (Data Science) student at SAL College of Engineering, Ahmedabad. Building full-stack web and mobile apps, AI-powered systems, and digital content.",
 };
 
 export default function RootLayout({

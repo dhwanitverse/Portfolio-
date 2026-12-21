@@ -689,3 +689,30 @@ html[data-experience-view] [data-next-badge-root] {
 .exp-border-pulse {
   animation: exp-border-pulse 3s ease-in-out infinite;
 }
+
+/* ─── Project card shine sweep (matches exp-flip-shine-loop) ─── */
+@keyframes proj-shine-sweep {
+  0%, 68%, 100% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  74% { opacity: 0.3; }
+  84% { transform: translateX(140%) skewX(-18deg); opacity: 0.15; }
+}
+
+.proj-shine {
+  animation: proj-shine-sweep 6s ease-in-out infinite;
+}
+
+@keyframes projects-auto-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.projects-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: projects-auto-scroll 32s linear infinite;
+  will-change: transform;
+}
+
+.projects-marquee-track:hover {
+  animation-play-state: paused;
+}
