@@ -27,6 +27,7 @@ type Project = {
   featured?: boolean;
   liveUrl?: string;
   previewImage?: string;
+  previewPosition?: "top" | "center";
 };
 
 const projects: Project[] = [
@@ -58,12 +59,13 @@ const projects: Project[] = [
     title: "Huddle",
     subtitle: "Full-Stack Social Community Platform",
     description:
-      "Modern community platform where ideas meet people. Share thoughts, photos, videos, and multi-page PDF slides, discover topics, bookmark posts, customize profiles, and connect through direct messaging with Google Sign-In and JWT authentication.",
+      "Modern social community platform where ideas meet people. Share thoughts, photos, videos, and PDF slides, discover topics, bookmark posts, and connect via DMs with Google Sign-In and JWT auth.",
     tech: ["React", "Vite", "Material UI", "REST API", "JWT Auth"],
     accentColor: "#3b82f6",
     glowColor: "rgba(59,130,246,0.25)",
     liveUrl: "https://huddle-social-seven.vercel.app/",
     previewImage: "/projects/huddle/hero.png",
+    previewPosition: "center",
   },
   {
     id: "storepilot",
@@ -249,7 +251,7 @@ function ProjectDetail({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 10 }}
       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute inset-0 z-50 flex flex-col overflow-hidden rounded-2xl"
+      className="absolute inset-0 z-50 flex flex-col overflow-hidden rounded-b-2xl rounded-tr-2xl"
       style={{
         background: `linear-gradient(160deg, #0f0f18 0%, #090910 60%, #060608 100%)`,
         borderTop: `2px solid ${project.accentColor}`,
@@ -263,8 +265,8 @@ function ProjectDetail({
         }}
         aria-hidden
       />
-      <div className="relative z-10 flex h-full flex-col p-5">
-        <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
+      <div className="relative z-10 flex h-full min-h-0 flex-col p-4">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/[0.08] pb-3">
           <div>
             <p className="text-[14px] font-bold text-white">{project.title}</p>
             <p
@@ -283,19 +285,21 @@ function ProjectDetail({
           </button>
         </div>
         {project.previewImage && (
-          <div className="mt-3 overflow-hidden rounded-lg border border-white/10 bg-black/40">
+          <div className="mt-2.5 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black/40">
             <img
               src={project.previewImage}
               alt={`${project.title} preview`}
-              className="h-24 w-full object-cover object-top"
+              className={`h-[92px] w-full object-cover ${
+                project.previewPosition === "center" ? "object-center" : "object-top"
+              }`}
             />
           </div>
         )}
-        <p className="mt-3 flex-1 text-[11px] leading-relaxed text-white/65">
+        <p className="hide-scrollbar mt-2.5 min-h-0 flex-1 overflow-y-auto text-[11px] leading-relaxed text-white/65">
           {project.description}
         </p>
         {project.tech.length > 0 && (
-          <div className="mt-3">
+          <div className="mt-2.5 shrink-0">
             <p
               className="mb-1.5 font-mono text-[8px] font-medium uppercase tracking-[0.15em]"
               style={{ color: project.accentColor + "aa" }}
@@ -306,7 +310,7 @@ function ProjectDetail({
               {project.tech.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full px-2.5 py-0.5 font-mono text-[9px] font-medium"
+                  className="rounded-full px-2 py-0.5 font-mono text-[8.5px] font-medium"
                   style={{
                     background: project.accentColor + "15",
                     border: `1px solid ${project.accentColor}30`,
@@ -320,7 +324,7 @@ function ProjectDetail({
           </div>
         )}
         {project.liveUrl && (
-          <div className="mt-3 pt-2 border-t border-white/[0.08]">
+          <div className="mt-2.5 shrink-0 border-t border-white/[0.08] pt-2.5">
             <a
               href={project.liveUrl}
               target="_blank"
@@ -356,7 +360,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="group/card relative shrink-0 w-[300px] sm:w-[330px]"
-      style={{ height: 340 }}
+      style={{ height: 390 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >

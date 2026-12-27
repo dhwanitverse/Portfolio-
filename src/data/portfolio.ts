@@ -152,7 +152,7 @@ export const projects = [
     title: "Huddle",
     category: "Full-Stack Social Community Platform",
     description:
-      "Modern community platform where ideas meet people. Share thoughts, photos, videos, and multi-page PDF slides, discover topics, bookmark posts, customize profiles, and connect through direct messaging with Google Sign-In and JWT authentication.",
+      "Modern social community platform where ideas meet people. Share thoughts, photos, videos, and PDF slides, discover topics, bookmark posts, and connect via DMs with Google Sign-In and JWT auth.",
     tech: ["React", "Vite", "Material UI", "REST API", "JWT Auth"],
     url: "",
     liveUrl: "https://huddle-social-seven.vercel.app/",
