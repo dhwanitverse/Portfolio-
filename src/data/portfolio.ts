@@ -117,7 +117,7 @@ export const terminalLines = [
   { type: "prompt", text: "$ cat role.txt" },
   { type: "output", text: "Full Stack Developer | AI Enthusiast | Content Creator" },
   { type: "prompt", text: "$ ls projects/" },
-  { type: "output", text: "bhumi  venuza  storepilot  durga  foundit" },
+  { type: "output", text: "bhumi  venuza  huddle  storepilot  durga  foundit" },
   { type: "prompt", text: "$ echo $ACHIEVEMENT" },
   { type: "output", text: "Top 10 Finalist @ TetraTHON 2026 🏆" },
 ];
@@ -146,6 +146,17 @@ export const projects = [
     url: "",
     liveUrl: "https://event-booking-hazel.vercel.app/",
     color: "#ef4444",
+  },
+  {
+    id: 6,
+    title: "Huddle",
+    category: "Full-Stack Social Community Platform",
+    description:
+      "Modern community platform where ideas meet people. Share thoughts, photos, videos, and multi-page PDF slides, discover topics, bookmark posts, customize profiles, and connect through direct messaging with Google Sign-In and JWT authentication.",
+    tech: ["React", "Vite", "Material UI", "REST API", "JWT Auth"],
+    url: "",
+    liveUrl: "https://huddle-social-seven.vercel.app/",
+    color: "#3b82f6",
   },
   {
     id: 3,

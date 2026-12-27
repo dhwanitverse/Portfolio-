@@ -12,6 +12,7 @@ import {
   ShoppingBasket,
   Ticket,
   SearchCheck,
+  Users,
 } from "lucide-react";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -53,6 +54,18 @@ const projects: Project[] = [
     previewImage: "/projects/venuza/hero.png",
   },
   {
+    id: "huddle",
+    title: "Huddle",
+    subtitle: "Full-Stack Social Community Platform",
+    description:
+      "Modern community platform where ideas meet people. Share thoughts, photos, videos, and multi-page PDF slides, discover topics, bookmark posts, customize profiles, and connect through direct messaging with Google Sign-In and JWT authentication.",
+    tech: ["React", "Vite", "Material UI", "REST API", "JWT Auth"],
+    accentColor: "#3b82f6",
+    glowColor: "rgba(59,130,246,0.25)",
+    liveUrl: "https://huddle-social-seven.vercel.app/",
+    previewImage: "/projects/huddle/hero.png",
+  },
+  {
     id: "storepilot",
     title: "StorePilot",
     subtitle: "Store Management System",
@@ -90,6 +103,7 @@ const projectIcons: Record<
 > = {
   bhumi: Sprout,
   venuza: Ticket,
+  huddle: Users,
   storepilot: ShoppingBasket,
   durga: ShieldAlert,
   foundit: SearchCheck,
@@ -187,9 +201,27 @@ function FoundItPattern({ color }: { color: string }) {
   );
 }
 
+function HuddlePattern({ color }: { color: string }) {
+  return (
+    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 330 300" preserveAspectRatio="xMidYMid slice" fill="none">
+      <rect x="38" y="132" width="128" height="62" rx="14" stroke={color} strokeWidth="1.2" fill={color} fillOpacity={0.05} opacity={0.14} />
+      <path d="M62 194 L54 210 L78 194" stroke={color} strokeWidth="1.2" fill={color} fillOpacity={0.05} opacity={0.14} strokeLinejoin="round" />
+      {[152, 166, 178].map((y, i) => (
+        <line key={i} x1="56" y1={y} x2={146 - i * 18} y2={y} stroke={color} strokeWidth="1.4" opacity={0.12} strokeLinecap="round" />
+      ))}
+      <rect x="158" y="190" width="132" height="58" rx="14" stroke={color} strokeWidth="1.2" fill={color} fillOpacity={0.04} opacity={0.12} />
+      <path d="M262 248 L272 262 L248 248" stroke={color} strokeWidth="1.2" fill={color} fillOpacity={0.04} opacity={0.12} strokeLinejoin="round" />
+      <circle cx="255" cy="72" r="26" stroke={color} strokeWidth="1" opacity={0.1} />
+      <circle cx="232" cy="84" r="14" stroke={color} strokeWidth="1.1" opacity={0.12} />
+      <circle cx="278" cy="86" r="12" stroke={color} strokeWidth="1.1" opacity={0.12} />
+    </svg>
+  );
+}
+
 const patternMap: Record<string, React.ComponentType<{ color: string }>> = {
   bhumi: BhumiPattern,
   venuza: VenuzaPattern,
+  huddle: HuddlePattern,
   storepilot: StorePilotPattern,
   durga: DurgaPattern,
   foundit: FoundItPattern,
