@@ -30,7 +30,7 @@ type Project = {
   previewPosition?: "top" | "center";
 };
 
-const projects: Project[] = [
+export const projects: Project[] = [
   {
     id: "bhumi",
     title: "Bhumi",
