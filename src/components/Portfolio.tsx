@@ -338,7 +338,7 @@ export default function Portfolio() {
 
           {/* Portrait column — smooth 3D mouse-tracking parallax in front of the giant red name */}
           <HeroParallaxPortrait
-            src="/dhwanit-portrait.png?v=2"
+            src="/dhwanit-portrait-hoodie.png?v=1"
             alt={`${personalInfo.name} portrait`}
             ready={heroReady}
           />
