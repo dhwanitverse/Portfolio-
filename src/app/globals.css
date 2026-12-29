@@ -127,8 +127,8 @@ body {
 }
 
 .text-hero {
-  font-size: clamp(5.6rem, 23vw, 31rem);
-  line-height: 0.77;
+  font-size: clamp(5rem, 19.5vw, 25.5rem);
+  line-height: 0.78;
 }
 
 .text-mega {

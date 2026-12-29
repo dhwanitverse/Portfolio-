@@ -272,7 +272,7 @@ export default function Portfolio() {
           {/* Top row */}
           <div
             ref={heroTopRef}
-            className="relative z-30 flex flex-col gap-[2rem] px-[var(--gutter)] pt-[7rem] will-change-transform sm:flex-row sm:items-start sm:justify-between sm:pt-[8rem]"
+            className="relative z-30 flex flex-col gap-[1.5rem] px-[var(--gutter)] pt-[5.25rem] will-change-transform sm:flex-row sm:items-start sm:justify-between sm:pt-[5.75rem]"
           >
             <h2 className="font-display text-h3 uppercase leading-[1.05] tracking-[-0.01em] text-[var(--foreground)] sm:text-h2">
               {HERO_ROLES.map((role, i) => (
@@ -306,7 +306,7 @@ export default function Portfolio() {
           <h1
             ref={heroNameRef}
             aria-label={personalInfo.name}
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex translate-y-[4%] flex-col items-center font-display text-hero uppercase leading-[0.78] tracking-[-0.01em] text-[var(--accent)] will-change-transform"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex translate-y-[6%] flex-col items-center font-display text-hero uppercase leading-[0.78] tracking-[-0.01em] text-[var(--accent)] will-change-transform"
           >
             <span className="block overflow-hidden whitespace-nowrap" aria-hidden="true">
               {firstNameLetters.map((letter, i) => (
