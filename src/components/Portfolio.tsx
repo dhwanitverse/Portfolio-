@@ -223,6 +223,68 @@ export default function Portfolio() {
     };
   }, []);
 
+  // Subtle scroll-linked parallax on Projects columns and Impact figures
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const isDesktop = window.innerWidth >= 768;
+    if (!isDesktop) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>("[data-parallax-card]").forEach((el) => {
+        const isOdd = el.dataset.parallaxCard === "odd";
+        gsap.fromTo(
+          el,
+          { y: isOdd ? 56 : 20 },
+          {
+            y: isOdd ? -28 : -14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.5,
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-parallax-stat]").forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { y: 18 + i * 10 },
+          {
+            y: -10 - i * 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#impact",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.45,
+            },
+          }
+        );
+      });
+
+      gsap.fromTo(
+        "[data-parallax-watermark]",
+        { y: 42, opacity: 0.55 },
+        {
+          y: 0,
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#contact",
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: 0.5,
+          },
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, []);
+
   const handleNavigate = useCallback((href: string) => {
     if (href === "#top") {
       if (lenisRef.current) {
@@ -476,7 +538,8 @@ export default function Portfolio() {
               return (
                 <li
                   key={project.id}
-                  className={isOdd ? "md:mt-[6rem]" : ""}
+                  data-parallax-card={isOdd ? "odd" : "even"}
+                  className={`will-change-transform ${isOdd ? "md:mt-[6rem]" : ""}`}
                 >
                   <RevealBlock delay={isOdd ? 120 : 0}>
                     <article className="group">
@@ -563,7 +626,10 @@ export default function Portfolio() {
                 }`}
               >
                 <RevealBlock delay={i * 110}>
-                  <div className="group flex flex-col gap-[1rem]">
+                  <div
+                    data-parallax-stat
+                    className="group flex flex-col gap-[1rem] will-change-transform"
+                  >
                     <dd className="font-display text-display leading-none tracking-[-0.01em] text-[var(--foreground)] transition-colors duration-[340ms] ease-out group-hover:text-[var(--accent)]">
                       {stat.value}
                     </dd>

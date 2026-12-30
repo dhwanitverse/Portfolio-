@@ -412,8 +412,9 @@ export default function CinematicContactFooter() {
 
         {/* Oversized subtle display watermark */}
         <div
+          data-parallax-watermark
           aria-hidden="true"
-          className="pointer-events-none select-none overflow-hidden whitespace-nowrap pb-[1.25rem] pt-[1rem] text-center font-display uppercase leading-[0.88] tracking-[-0.02em] text-[var(--foreground)]/[0.045]"
+          className="pointer-events-none select-none overflow-hidden whitespace-nowrap pb-[1.25rem] pt-[1rem] text-center font-display uppercase leading-[0.88] tracking-[-0.02em] text-[var(--foreground)]/[0.045] will-change-transform"
           style={{ fontSize: "clamp(2.8rem, 10.6vw, 12rem)" }}
         >
           {personalInfo.firstName} {personalInfo.lastName}
