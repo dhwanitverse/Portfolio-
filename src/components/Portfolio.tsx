@@ -347,7 +347,7 @@ export default function Portfolio() {
               }}
             >
               <img
-                src="/dhwanit-hero-final.png?v=1"
+                src="/dhwanit-hero-hd.png?v=1"
                 alt={`${personalInfo.name} portrait`}
                 className="mx-auto block h-auto w-full object-contain object-bottom"
               />
@@ -475,7 +475,7 @@ export default function Portfolio() {
           {/* Hero portrait cutout — desktop only (mobile renders in stacked flow above) */}
           <div className="hidden md:block">
             <HeroParallaxPortrait
-              src="/dhwanit-hero-final.png?v=1"
+              src="/dhwanit-hero-hd.png?v=1"
               alt={`${personalInfo.name} portrait`}
               ready={heroReady}
             />
