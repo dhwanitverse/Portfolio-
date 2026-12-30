@@ -35,15 +35,15 @@ export default function CinematicNav({ items, onNavigate }: CinematicNavProps) {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
         <nav
           aria-label="Primary navigation"
-          className="pointer-events-auto flex items-center justify-between bg-gradient-to-b from-[#08080a]/90 via-[#08080a]/55 to-transparent px-[var(--gutter)] py-[1.5rem] backdrop-blur-[6px]"
+          className="pointer-events-auto flex items-center justify-between bg-gradient-to-b from-[#08080a]/90 via-[#08080a]/55 to-transparent px-[22px] py-[1rem] backdrop-blur-[6px] sm:px-[var(--gutter)] sm:py-[1.5rem]"
         >
           {/* Logo */}
           <a
             href="#top"
             onClick={(e) => handleLink(e, "#top")}
-            className="flex items-center gap-[0.75rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            className="flex min-h-[44px] min-w-[44px] items-center gap-[0.75rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
-            <span className="grid h-[2.5rem] w-[2.5rem] place-items-center rounded-full border border-[var(--line-strong)] font-sans text-eyebrow font-semibold tracking-[-0.01em] text-[var(--foreground)] transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]">
+            <span className="grid h-[44px] w-[44px] place-items-center rounded-full border border-[var(--line-strong)] font-sans text-eyebrow font-semibold tracking-[-0.01em] text-[var(--foreground)] transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:h-[2.5rem] sm:w-[2.5rem]">
               DP
             </span>
             <span className="hidden text-eyebrow font-medium uppercase tracking-[0.22em] text-[var(--muted)] sm:inline">
@@ -77,7 +77,7 @@ export default function CinematicNav({ items, onNavigate }: CinematicNavProps) {
             aria-expanded={open}
             aria-controls="mobile-menu-panel"
             onClick={() => setOpen((prev) => !prev)}
-            className="relative z-[60] flex h-[2.5rem] w-[2.5rem] flex-col items-center justify-center gap-[0.375rem] md:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            className="relative z-[60] flex h-[44px] w-[44px] min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-[0.375rem] md:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
             <span
               className="block h-[0.125rem] w-[1.5rem] bg-[var(--foreground)] transition-transform duration-300 ease-out"

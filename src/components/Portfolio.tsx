@@ -296,12 +296,121 @@ export default function Portfolio() {
             }}
           />
 
-          {/* Top row */}
+          {/* ── MOBILE HERO (< md): Dedicated stacked vertical flow — zero overlap ── */}
+          <div className="relative z-10 flex w-full flex-col px-[22px] pt-[5.75rem] pb-[calc(1.75rem+env(safe-area-inset-bottom))] md:hidden">
+            {/* 1. Role typography */}
+            <h2
+              className="font-display uppercase leading-[1.02] tracking-[-0.01em] text-[var(--foreground)]"
+              style={{ fontSize: "clamp(2.35rem, 11.2vw, 3.6rem)" }}
+            >
+              {HERO_ROLES.map((role, i) => (
+                <span key={`m-${role}`} className="block overflow-hidden">
+                  <span
+                    className={`reveal-line ${heroReady ? "is-visible" : ""}`}
+                    style={{
+                      transitionDuration: "760ms",
+                      transitionDelay: heroReady ? `${160 + i * 80}ms` : "0ms",
+                    }}
+                  >
+                    {role}
+                  </span>
+                </span>
+              ))}
+            </h2>
+
+            {/* 2. Introduction paragraph — dedicated area, high contrast */}
+            <p
+              className="mt-[1.25rem] max-w-[34ch] text-[#c2c0b8]"
+              style={{
+                fontSize: "clamp(0.9rem, 3.85vw, 1rem)",
+                lineHeight: 1.62,
+                opacity: heroReady ? 1 : 0,
+                transform: heroReady ? "translateY(0)" : "translateY(14px)",
+                transitionProperty: "opacity, transform",
+                transitionDuration: "520ms",
+                transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+                transitionDelay: heroReady ? "340ms" : "0ms",
+              }}
+            >
+              CSE (Data Science) student at SAL College of Engineering, Ahmedabad (2025–2027). I build full-stack web and mobile apps, AI-powered systems, and digital content.
+            </p>
+
+            {/* 3. Centered portrait cutout below intro */}
+            <div
+              className="relative mx-auto mt-[1.75rem] w-[min(78vw,310px)]"
+              style={{
+                opacity: heroReady ? 1 : 0,
+                transitionProperty: "opacity",
+                transitionDuration: "700ms",
+                transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+                transitionDelay: heroReady ? "240ms" : "0ms",
+              }}
+            >
+              <img
+                src="/dhwanit-hero-final.png?v=1"
+                alt={`${personalInfo.name} portrait`}
+                className="mx-auto block h-auto w-full object-contain object-bottom"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%]"
+                style={{
+                  background: "linear-gradient(to bottom, transparent, #08080a)",
+                }}
+              />
+            </div>
+
+            {/* 4. Oversized red name — dynamically scaled so every letter fits cleanly */}
+            <h1
+              aria-label={personalInfo.name}
+              className="mt-[-0.25rem] flex w-full flex-col items-center overflow-hidden font-display uppercase leading-[0.84] tracking-[-0.015em] text-[var(--accent)]"
+              style={{ fontSize: "clamp(3.1rem, 17.8vw, 5.75rem)" }}
+            >
+              <span className="block overflow-hidden whitespace-nowrap" aria-hidden="true">
+                {firstNameLetters.map((letter, i) => (
+                  <span
+                    key={`mf-${i}`}
+                    className={heroReady ? "letter-rise" : "inline-block opacity-0"}
+                    style={{ animationDelay: `${i * 52}ms` }}
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </span>
+              <span className="block overflow-hidden whitespace-nowrap" aria-hidden="true">
+                {lastNameLetters.map((letter, i) => (
+                  <span
+                    key={`ml-${i}`}
+                    className={heroReady ? "letter-rise" : "inline-block opacity-0"}
+                    style={{ animationDelay: `${240 + i * 52}ms` }}
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </span>
+            </h1>
+
+            {/* 5. Independent scroll indicator below name */}
+            <button
+              type="button"
+              onClick={() => handleNavigate("#story")}
+              className="mt-[1.75rem] inline-flex w-fit items-center gap-[0.75rem] py-[0.4rem] text-[0.75rem] font-medium uppercase tracking-[0.22em] text-[#b4b2aa] transition-opacity duration-[520ms] ease-out hover:text-[var(--foreground)]"
+              style={{
+                opacity: heroReady ? 1 : 0,
+                transitionDelay: heroReady ? "820ms" : "0ms",
+              }}
+            >
+              <span aria-hidden="true" className="block h-px w-[2.25rem] bg-[var(--accent)]" />
+              <span>Scroll to enter</span>
+            </button>
+          </div>
+
+          {/* ── DESKTOP HERO (>= md): Preserved layered editorial composition ── */}
           <div
             ref={heroTopRef}
-            className="relative z-30 flex flex-col gap-[1.5rem] px-[var(--gutter)] pt-[5.25rem] will-change-transform sm:flex-row sm:items-start sm:justify-between sm:pt-[5.75rem]"
+            className="relative z-30 hidden flex-row items-start justify-between gap-[1.5rem] px-[var(--gutter)] pt-[5.75rem] will-change-transform md:flex"
           >
-            <h2 className="font-display text-h3 uppercase leading-[1.05] tracking-[-0.01em] text-[var(--foreground)] sm:text-h2">
+            <h2 className="font-display text-h2 uppercase leading-[1.05] tracking-[-0.01em] text-[var(--foreground)]">
               {HERO_ROLES.map((role, i) => (
                 <span key={role} className="block overflow-hidden">
                   <span
@@ -318,7 +427,7 @@ export default function Portfolio() {
             </h2>
 
             <p
-              className="max-w-[26rem] text-body text-[var(--muted)] transition-all duration-[520ms] ease-out sm:text-right"
+              className="max-w-[26rem] text-right text-body text-[var(--muted)] transition-all duration-[520ms] ease-out"
               style={{
                 opacity: heroReady ? 1 : 0,
                 transform: heroReady ? "translateY(0)" : "translateY(16px)",
@@ -329,11 +438,11 @@ export default function Portfolio() {
             </p>
           </div>
 
-          {/* Giant two-line accent-red name */}
+          {/* Giant two-line accent-red name (desktop) */}
           <h1
             ref={heroNameRef}
             aria-label={personalInfo.name}
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex translate-y-[6%] flex-col items-center font-display text-hero uppercase leading-[0.78] tracking-[-0.01em] text-[var(--accent)] will-change-transform"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden translate-y-[6%] flex-col items-center font-display text-hero uppercase leading-[0.78] tracking-[-0.01em] text-[var(--accent)] will-change-transform md:flex"
           >
             <span className="block overflow-hidden whitespace-nowrap" aria-hidden="true">
               {firstNameLetters.map((letter, i) => (
@@ -363,28 +472,30 @@ export default function Portfolio() {
             </span>
           </h1>
 
-          {/* Hero portrait cutout — smooth 3D mouse-tracking parallax in front of the giant red name */}
-          <HeroParallaxPortrait
-            src="/dhwanit-hero-final.png?v=1"
-            alt={`${personalInfo.name} portrait`}
-            ready={heroReady}
-          />
+          {/* Hero portrait cutout — desktop only (mobile renders in stacked flow above) */}
+          <div className="hidden md:block">
+            <HeroParallaxPortrait
+              src="/dhwanit-hero-final.png?v=1"
+              alt={`${personalInfo.name} portrait`}
+              ready={heroReady}
+            />
+          </div>
 
-          {/* Bottom gradient melt */}
+          {/* Bottom gradient melt (desktop) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-[26vh]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] hidden h-[26vh] md:block"
             style={{
               background: "linear-gradient(to bottom, transparent, #08080a)",
             }}
           />
 
-          {/* Scroll cue */}
+          {/* Scroll cue (desktop) */}
           <button
             ref={heroScrollCueRef}
             type="button"
             onClick={() => handleNavigate("#story")}
-            className="absolute bottom-[2rem] left-[var(--gutter)] z-30 flex items-center gap-[0.75rem] text-eyebrow uppercase tracking-[0.22em] text-[var(--muted)] transition-opacity duration-[520ms] ease-out hover:text-[var(--foreground)] will-change-transform"
+            className="absolute bottom-[2rem] left-[var(--gutter)] z-30 hidden items-center gap-[0.75rem] text-eyebrow uppercase tracking-[0.22em] text-[var(--muted)] transition-opacity duration-[520ms] ease-out hover:text-[var(--foreground)] will-change-transform md:flex"
             style={{
               opacity: heroReady ? 1 : 0,
               transitionDelay: heroReady ? "850ms" : "0ms",
