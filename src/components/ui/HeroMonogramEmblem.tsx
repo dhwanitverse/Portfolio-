@@ -98,8 +98,14 @@ export default function HeroMonogramEmblem({ ready }: HeroMonogramEmblemProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-[12vh] z-20 mx-auto flex h-[15rem] w-[15rem] items-center justify-center sm:bottom-[14vh] sm:h-[18.5rem] sm:w-[18.5rem] lg:h-[21rem] lg:w-[21rem]"
+      className="pointer-events-none z-20 flex items-center justify-center"
       style={{
+        position: "absolute",
+        left: "50%",
+        top: "30%",
+        transform: "translate(-50%, -50%)",
+        width: "clamp(170px, 16vw, 240px)",
+        height: "clamp(170px, 16vw, 240px)",
         opacity: ready ? 1 : 0,
         transitionProperty: "opacity",
         transitionDuration: "760ms",
@@ -180,7 +186,7 @@ export default function HeroMonogramEmblem({ ready }: HeroMonogramEmblemProps) {
             <span
               className="font-display leading-none tracking-[-0.02em] text-transparent"
               style={{
-                fontSize: "clamp(4.2rem, 7.6vw, 6.4rem)",
+                fontSize: "clamp(3.2rem, 5vw, 4.8rem)",
                 backgroundImage:
                   "linear-gradient(165deg, #f3f1ea 18%, #d2cec5 54%, #ff3b1d 98%)",
                 WebkitBackgroundClip: "text",
