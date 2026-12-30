@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, ArrowUpRight, Layers, Sparkles, X } from "lucide-react";
 import { projects } from "@/components/sections/Projects";
 import LiquidImage from "@/components/ui/LiquidImage";
@@ -105,6 +106,11 @@ export default function CinematicProjects() {
   const [activeId, setActiveId] = useState<string>(projects[0].id);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [activeShot, setActiveShot] = useState(0);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const filteredProjects = projects.filter((project) => {
     if (activeFilter === "All") return true;
@@ -358,157 +364,163 @@ export default function CinematicProjects() {
         </div>
       </section>
 
-      {/* Full Case Study Modal */}
-      {selectedProject && selectedDetails && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="case-study-title"
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-[1rem] backdrop-blur-md sm:p-[2rem]"
-          onClick={() => setSelectedId(null)}
-        >
+      {/* Full Case Study Modal (rendered in body portal with Lenis wheel isolation) */}
+      {mounted &&
+        selectedProject &&
+        selectedDetails &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="hide-scrollbar relative max-h-[92vh] w-full max-w-[60rem] overflow-y-auto border border-[var(--line-strong)] bg-[#0b0b0e] shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="case-study-title"
+            data-lenis-prevent
+            className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-black/85 p-[1rem] backdrop-blur-md sm:p-[2rem]"
+            onClick={() => setSelectedId(null)}
           >
-            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--line)] bg-[#0b0b0e]/90 px-[1.5rem] py-[1rem] backdrop-blur-md sm:px-[2rem]">
-              <div className="flex items-center gap-[0.75rem]">
-                <span className="h-[0.45rem] w-[0.45rem] rounded-full bg-[var(--accent)]" />
-                <span className="text-eyebrow uppercase tracking-[0.22em] text-[var(--muted)]">
-                  Case Study · 0{selectedIndex + 1}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedId(null)}
-                aria-label="Close case study"
-                className="grid h-[2.25rem] w-[2.25rem] cursor-pointer place-items-center rounded-full border border-[var(--line-strong)] text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--background)]"
-              >
-                <X className="h-[1.05rem] w-[1.05rem]" />
-              </button>
-            </div>
-
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--surface)]">
-              <img
-                src={galleryImages[activeShot] ?? selectedDetails.image}
-                alt={`${selectedProject.title} screenshot ${activeShot + 1}`}
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-
-            {galleryImages.length > 1 && (
-              <div className="flex gap-[0.65rem] border-b border-[var(--line)] px-[1.5rem] py-[0.85rem] sm:px-[2rem]">
-                {galleryImages.map((img, idx) => (
-                  <button
-                    key={img}
-                    type="button"
-                    onClick={() => setActiveShot(idx)}
-                    className={`h-[3.25rem] w-[5.25rem] cursor-pointer overflow-hidden border transition-all ${
-                      idx === activeShot
-                        ? "border-[var(--accent)] opacity-100"
-                        : "border-[var(--line)] opacity-55 hover:opacity-90"
-                    }`}
-                  >
-                    <img
-                      src={img}
-                      alt={`${selectedProject.title} thumbnail ${idx + 1}`}
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div className="p-[1.5rem] sm:p-[2.5rem]">
-              <div className="flex flex-wrap items-end justify-between gap-[1.25rem]">
-                <div>
-                  <p className="text-eyebrow uppercase tracking-[0.22em] text-[var(--accent)]">
-                    {selectedProject.subtitle}
-                  </p>
-                  <h3
-                    id="case-study-title"
-                    className="mt-[0.5rem] font-display text-h2 uppercase leading-none tracking-[-0.01em] text-[var(--foreground)] sm:text-h1"
-                  >
-                    {selectedProject.title}
-                  </h3>
+            <div
+              data-lenis-prevent
+              onClick={(e) => e.stopPropagation()}
+              className="hide-scrollbar relative max-h-[90vh] w-full max-w-[58rem] overflow-y-auto overscroll-contain border border-[var(--line-strong)] bg-[#0b0b0e] shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+            >
+              <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--line)] bg-[#0b0b0e]/95 px-[1.5rem] py-[1rem] backdrop-blur-md sm:px-[2rem]">
+                <div className="flex items-center gap-[0.75rem]">
+                  <span className="h-[0.45rem] w-[0.45rem] rounded-full bg-[var(--accent)]" />
+                  <span className="text-eyebrow uppercase tracking-[0.22em] text-[var(--muted)]">
+                    Case Study · 0{selectedIndex + 1}
+                  </span>
                 </div>
-                <div className="text-left sm:text-right">
-                  <p className="text-eyebrow uppercase tracking-[0.18em] text-[var(--muted)]">
-                    {selectedDetails.year} · {selectedDetails.role}
-                  </p>
-                  <p className="mt-[0.35rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
-                    {selectedDetails.outcome}
-                  </p>
-                </div>
-              </div>
-
-              <p className="mt-[1.75rem] max-w-[60ch] text-lead text-[var(--foreground)]/85">
-                {selectedProject.description}
-              </p>
-
-              <div className="mt-[2.25rem] border-t border-[var(--line)] pt-[1.75rem]">
-                <p className="flex items-center gap-[0.5rem] text-eyebrow font-medium uppercase tracking-[0.2em] text-[var(--muted)]">
-                  <Sparkles className="h-[0.9rem] w-[0.9rem] text-[var(--accent)]" />
-                  <span>Key Highlights</span>
-                </p>
-                <ul className="mt-[1rem] space-y-[0.75rem]">
-                  {selectedDetails.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-[0.75rem] text-body text-[var(--foreground)]/85"
-                    >
-                      <span className="mt-[0.55rem] h-[0.38rem] w-[0.38rem] shrink-0 rounded-full bg-[var(--accent)]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-[2rem] border-t border-[var(--line)] pt-[1.5rem]">
-                <p className="flex items-center gap-[0.5rem] text-eyebrow font-medium uppercase tracking-[0.2em] text-[var(--muted)]">
-                  <Layers className="h-[0.9rem] w-[0.9rem] text-[var(--accent)]" />
-                  <span>Built With</span>
-                </p>
-                <div className="mt-[0.85rem] flex flex-wrap gap-[0.5rem]">
-                  {selectedProject.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-[var(--accent)]/35 bg-[var(--accent)]/12 px-[0.85rem] py-[0.35rem] text-eyebrow uppercase tracking-[0.14em] text-[var(--foreground)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-[2.5rem] flex flex-wrap items-center justify-between gap-[1rem] border-t border-[var(--line)] pt-[1.75rem]">
-                <div>
-                  {selectedProject.liveUrl && (
-                    <a
-                      href={selectedProject.liveUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-[0.5rem] bg-[var(--accent)] px-[1.5rem] py-[0.8rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--background)] transition-colors hover:bg-[var(--accent-2)]"
-                    >
-                      <span>Visit Live Site</span>
-                      <ArrowUpRight className="h-[1rem] w-[1rem]" />
-                    </a>
-                  )}
-                </div>
-
                 <button
                   type="button"
-                  onClick={openNextProject}
-                  className="inline-flex cursor-pointer items-center gap-[0.5rem] border border-[var(--line-strong)] px-[1.35rem] py-[0.8rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  onClick={() => setSelectedId(null)}
+                  aria-label="Close case study"
+                  className="grid h-[2.25rem] w-[2.25rem] cursor-pointer place-items-center rounded-full border border-[var(--line-strong)] text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--background)]"
                 >
-                  <span>Next Project</span>
-                  <ArrowRight className="h-[0.95rem] w-[0.95rem]" />
+                  <X className="h-[1.05rem] w-[1.05rem]" />
                 </button>
               </div>
+
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--surface)]">
+                <img
+                  src={galleryImages[activeShot] ?? selectedDetails.image}
+                  alt={`${selectedProject.title} screenshot ${activeShot + 1}`}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+
+              {galleryImages.length > 1 && (
+                <div className="flex gap-[0.65rem] border-b border-[var(--line)] px-[1.5rem] py-[0.85rem] sm:px-[2rem]">
+                  {galleryImages.map((img, idx) => (
+                    <button
+                      key={img}
+                      type="button"
+                      onClick={() => setActiveShot(idx)}
+                      className={`h-[3.25rem] w-[5.25rem] cursor-pointer overflow-hidden border transition-all ${
+                        idx === activeShot
+                          ? "border-[var(--accent)] opacity-100"
+                          : "border-[var(--line)] opacity-55 hover:opacity-90"
+                      }`}
+                    >
+                      <img
+                        src={img}
+                        alt={`${selectedProject.title} thumbnail ${idx + 1}`}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="p-[1.5rem] sm:p-[2.5rem]">
+                <div className="flex flex-wrap items-end justify-between gap-[1.25rem]">
+                  <div>
+                    <p className="text-eyebrow uppercase tracking-[0.22em] text-[var(--accent)]">
+                      {selectedProject.subtitle}
+                    </p>
+                    <h3
+                      id="case-study-title"
+                      className="mt-[0.5rem] font-display text-h2 uppercase leading-none tracking-[-0.01em] text-[var(--foreground)] sm:text-h1"
+                    >
+                      {selectedProject.title}
+                    </h3>
+                  </div>
+                  <div className="text-left sm:text-right">
+                    <p className="text-eyebrow uppercase tracking-[0.18em] text-[var(--muted)]">
+                      {selectedDetails.year} · {selectedDetails.role}
+                    </p>
+                    <p className="mt-[0.35rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+                      {selectedDetails.outcome}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-[1.75rem] max-w-[60ch] text-lead text-[var(--foreground)]/85">
+                  {selectedProject.description}
+                </p>
+
+                <div className="mt-[2.25rem] border-t border-[var(--line)] pt-[1.75rem]">
+                  <p className="flex items-center gap-[0.5rem] text-eyebrow font-medium uppercase tracking-[0.2em] text-[var(--muted)]">
+                    <Sparkles className="h-[0.9rem] w-[0.9rem] text-[var(--accent)]" />
+                    <span>Key Highlights</span>
+                  </p>
+                  <ul className="mt-[1rem] space-y-[0.75rem]">
+                    {selectedDetails.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-[0.75rem] text-body text-[var(--foreground)]/85"
+                      >
+                        <span className="mt-[0.55rem] h-[0.38rem] w-[0.38rem] shrink-0 rounded-full bg-[var(--accent)]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-[2rem] border-t border-[var(--line)] pt-[1.5rem]">
+                  <p className="flex items-center gap-[0.5rem] text-eyebrow font-medium uppercase tracking-[0.2em] text-[var(--muted)]">
+                    <Layers className="h-[0.9rem] w-[0.9rem] text-[var(--accent)]" />
+                    <span>Built With</span>
+                  </p>
+                  <div className="mt-[0.85rem] flex flex-wrap gap-[0.5rem]">
+                    {selectedProject.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="border border-[var(--accent)]/35 bg-[var(--accent)]/12 px-[0.85rem] py-[0.35rem] text-eyebrow uppercase tracking-[0.14em] text-[var(--foreground)]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-[2.5rem] flex flex-wrap items-center justify-between gap-[1rem] border-t border-[var(--line)] pt-[1.75rem]">
+                  <div>
+                    {selectedProject.liveUrl && (
+                      <a
+                        href={selectedProject.liveUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-center gap-[0.5rem] bg-[var(--accent)] px-[1.5rem] py-[0.8rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--background)] transition-colors hover:bg-[var(--accent-2)]"
+                      >
+                        <span>Visit Live Site</span>
+                        <ArrowUpRight className="h-[1rem] w-[1rem]" />
+                      </a>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={openNextProject}
+                    className="inline-flex cursor-pointer items-center gap-[0.5rem] border border-[var(--line-strong)] px-[1.35rem] py-[0.8rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    <span>Next Project</span>
+                    <ArrowRight className="h-[0.95rem] w-[0.95rem]" />
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
