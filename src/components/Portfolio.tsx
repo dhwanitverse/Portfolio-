@@ -11,7 +11,7 @@ import {
   personalInfo,
   techStackCategories,
 } from "@/data/portfolio";
-import HeroParallaxPortrait from "@/components/ui/HeroParallaxPortrait";
+import HeroOrb from "@/components/ui/HeroOrb";
 import {
   Eyebrow,
   RevealBlock,
@@ -363,12 +363,8 @@ export default function Portfolio() {
             </span>
           </h1>
 
-          {/* Portrait column — smooth 3D mouse-tracking parallax in front of the giant red name */}
-          <HeroParallaxPortrait
-            src="/dhwanit-portrait-hoodie.png?v=1"
-            alt={`${personalInfo.name} portrait`}
-            ready={heroReady}
-          />
+          {/* Interactive 3D wireframe/glass sculpture in front of the giant red name */}
+          <HeroOrb ready={heroReady} />
 
           {/* Bottom gradient melt */}
           <div
