@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 import {
@@ -12,8 +11,6 @@ import {
   personalInfo,
   techStackCategories,
 } from "@/data/portfolio";
-import { projects } from "@/components/sections/Projects";
-import LiquidImage from "@/components/ui/LiquidImage";
 import HeroParallaxPortrait from "@/components/ui/HeroParallaxPortrait";
 import {
   Eyebrow,
@@ -22,6 +19,7 @@ import {
 } from "@/components/ui/RevealPrimitives";
 import CinematicPreloader from "@/components/sections/CinematicPreloader";
 import CinematicNav, { type NavItem } from "@/components/sections/CinematicNav";
+import CinematicProjects from "@/components/sections/CinematicProjects";
 import CreditCardExperience from "@/components/sections/CreditCardExperience";
 import CinematicContactFooter from "@/components/sections/CinematicContactFooter";
 
@@ -66,39 +64,6 @@ const PRINCIPLES = [
     body: "Pursuing B.Tech CSE (Data Science) at SAL College of Engineering while creating digital content and shipping consistently.",
   },
 ];
-
-const PROJECT_META: Record<string, { year: string; outcome: string; image?: string }> = {
-  bhumi: {
-    year: "2026",
-    outcome: "Top 10 — TetraTHON",
-    image: "/projects/bhumi/hero.jpg",
-  },
-  venuza: {
-    year: "2025",
-    outcome: "Live Platform",
-    image: "/projects/venuza/hero.png",
-  },
-  huddle: {
-    year: "2025",
-    outcome: "Live Platform",
-    image: "/projects/huddle/hero.png",
-  },
-  storepilot: {
-    year: "2025",
-    outcome: "Inventory & Copilot",
-    image: "/logos/storepilot.png",
-  },
-  durga: {
-    year: "2024",
-    outcome: "SIH Project",
-    image: "/projects/durga/hero.jpg",
-  },
-  foundit: {
-    year: "2024",
-    outcome: "AI Matching",
-    image: "/logos/foundit.png",
-  },
-};
 
 const IMPACT_STATS = [
   { value: "6", label: "Projects built & shipped" },
@@ -508,98 +473,8 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* ─── 4. PROJECTS (Ventures layout) ────────────────────────────────── */}
-        <section
-          id="projects"
-          className="px-[var(--gutter)] py-[var(--section)]"
-        >
-          <div className="flex flex-col gap-[1.5rem] sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <Eyebrow>Selected Projects</Eyebrow>
-              <RevealLines
-                as="h2"
-                lines={["Ideas turned", "into reality."]}
-                className="mt-[1.5rem] max-w-[14ch] font-display text-h2 uppercase leading-[0.95] tracking-[-0.01em] text-[var(--foreground)] sm:text-h1"
-              />
-            </div>
-            <p className="text-eyebrow uppercase tracking-[0.22em] text-[var(--muted)]">
-              0{projects.length} / Projects
-            </p>
-          </div>
-
-          <ul className="mt-[4rem] grid grid-cols-1 gap-x-[var(--gutter)] gap-y-[4rem] md:grid-cols-2">
-            {projects.map((project, i) => {
-              const meta = PROJECT_META[project.id] ?? {
-                year: "2025",
-                outcome: "Shipped",
-              };
-              const isOdd = i % 2 === 1;
-
-              return (
-                <li
-                  key={project.id}
-                  data-parallax-card={isOdd ? "odd" : "even"}
-                  className={`will-change-transform ${isOdd ? "md:mt-[6rem]" : ""}`}
-                >
-                  <RevealBlock delay={isOdd ? 120 : 0}>
-                    <article className="group">
-                      <LiquidImage
-                        src={meta.image}
-                        alt={`${project.title} preview`}
-                        objectPosition={project.previewPosition ?? "center top"}
-                        maxScale={28}
-                        placeholderLabel={project.title}
-                        placeholderSub={project.subtitle}
-                        placeholderTags={project.tech.join(" · ")}
-                        className="aspect-[16/11] w-full rounded-[0.125rem]"
-                      />
-
-                      <div className="mt-[1.5rem] flex items-start justify-between gap-[1.5rem] border-t border-[var(--line)] pt-[1.25rem]">
-                        <div>
-                          <h3 className="font-sans text-h3 font-semibold tracking-[-0.01em] text-[var(--foreground)] transition-colors duration-[340ms] ease-out group-hover:text-[var(--accent)]">
-                            {project.liveUrl ? (
-                              <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                className="inline-flex items-baseline gap-[0.4rem]"
-                              >
-                                <span>{project.title}</span>
-                                <ArrowUpRight
-                                  aria-hidden="true"
-                                  className="inline-block h-[0.85em] w-[0.85em] shrink-0 text-[var(--accent)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                  strokeWidth={2.25}
-                                />
-                              </a>
-                            ) : (
-                              project.title
-                            )}
-                          </h3>
-                          <p className="mt-[0.5rem] max-w-[42ch] text-body text-[var(--muted)]">
-                            {project.description}
-                          </p>
-                        </div>
-
-                        <div className="shrink-0 text-right">
-                          <p className="text-eyebrow uppercase tracking-[0.18em] text-[var(--muted)]">
-                            {meta.year}
-                          </p>
-                          <p className="mt-[0.5rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
-                            {meta.outcome}
-                          </p>
-                        </div>
-                      </div>
-
-                      <p className="mt-[0.75rem] text-eyebrow uppercase tracking-[0.22em] text-[var(--muted)]">
-                        {project.subtitle} · {project.tech.join(" / ")}
-                      </p>
-                    </article>
-                  </RevealBlock>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        {/* ─── 4. PROJECTS (Interactive filter + case study modal) ──────────── */}
+        <CinematicProjects />
 
         {/* ─── 5. IMPACT (By The Numbers) ───────────────────────────────────── */}
         <section
