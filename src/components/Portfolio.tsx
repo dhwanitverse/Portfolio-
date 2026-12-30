@@ -66,7 +66,7 @@ const PRINCIPLES = [
 ];
 
 const IMPACT_STATS = [
-  { value: "6", label: "Projects built (2 live)" },
+  { value: "6", label: "Projects built" },
   { value: "Top 10", label: "Finalist at TetraTHON 2026" },
   { value: "2", label: "Internships" },
   { value: "40+", label: "Technologies & tools used" },
@@ -283,7 +283,7 @@ export default function Portfolio() {
         <section
           ref={heroRef}
           id="top"
-          className="relative flex min-h-[100svh] flex-col overflow-hidden"
+          className="relative flex flex-col overflow-hidden md:min-h-[100svh]"
         >
           {/* Subtle atmospheric backdrop glow behind the giant name */}
           <div
@@ -296,20 +296,20 @@ export default function Portfolio() {
             }}
           />
 
-          {/* ── MOBILE HERO (< md): Dedicated stacked vertical flow — zero overlap ── */}
-          <div className="relative z-10 flex w-full flex-col px-[22px] pt-[5.75rem] pb-[calc(1.75rem+env(safe-area-inset-bottom))] md:hidden">
+          {/* ── MOBILE HERO (< md): Natural tight editorial composition — zero overlap ── */}
+          <div className="relative z-10 flex w-full flex-col px-[20px] pb-[calc(1.35rem+env(safe-area-inset-bottom))] pt-[calc(5.25rem+env(safe-area-inset-top))] md:hidden">
             {/* 1. Role typography */}
             <h2
-              className="font-display uppercase leading-[1.02] tracking-[-0.01em] text-[var(--foreground)]"
-              style={{ fontSize: "clamp(2.35rem, 11.2vw, 3.6rem)" }}
+              className="font-display uppercase leading-[1.0] tracking-[-0.01em] text-[var(--foreground)]"
+              style={{ fontSize: "clamp(2.25rem, 11vw, 3.35rem)" }}
             >
               {HERO_ROLES.map((role, i) => (
                 <span key={`m-${role}`} className="block overflow-hidden">
                   <span
                     className={`reveal-line ${heroReady ? "is-visible" : ""}`}
                     style={{
-                      transitionDuration: "760ms",
-                      transitionDelay: heroReady ? `${160 + i * 80}ms` : "0ms",
+                      transitionDuration: "720ms",
+                      transitionDelay: heroReady ? `${140 + i * 70}ms` : "0ms",
                     }}
                   >
                     {role}
@@ -318,60 +318,59 @@ export default function Portfolio() {
               ))}
             </h2>
 
-            {/* 2. Introduction paragraph — dedicated area, high contrast */}
+            {/* 2. Introduction paragraph — dedicated clear area */}
             <p
-              className="mt-[1.25rem] max-w-[34ch] text-[#c2c0b8]"
+              className="mt-[0.95rem] max-w-[36ch] text-[#c8c6be]"
               style={{
-                fontSize: "clamp(0.9rem, 3.85vw, 1rem)",
-                lineHeight: 1.62,
+                fontSize: "clamp(0.88rem, 3.7vw, 0.98rem)",
+                lineHeight: 1.58,
                 opacity: heroReady ? 1 : 0,
-                transform: heroReady ? "translateY(0)" : "translateY(14px)",
+                transform: heroReady ? "translateY(0)" : "translateY(12px)",
                 transitionProperty: "opacity, transform",
-                transitionDuration: "520ms",
+                transitionDuration: "500ms",
                 transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
-                transitionDelay: heroReady ? "340ms" : "0ms",
+                transitionDelay: heroReady ? "300ms" : "0ms",
               }}
             >
               CSE (Data Science) student at SAL College of Engineering, Ahmedabad (2025–2027). I build full-stack web and mobile apps, AI-powered systems, and digital content.
             </p>
 
-            {/* 3. Centered portrait cutout below intro */}
+            {/* 3. Centered portrait with smooth CSS alpha mask blending bottom into #08080a */}
             <div
-              className="relative mx-auto mt-[1.25rem] w-[min(70vw,265px)]"
+              className="relative mx-auto mt-[1rem] w-[min(72vw,260px)]"
               style={{
                 opacity: heroReady ? 1 : 0,
                 transitionProperty: "opacity",
-                transitionDuration: "700ms",
+                transitionDuration: "680ms",
                 transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
-                transitionDelay: heroReady ? "240ms" : "0ms",
+                transitionDelay: heroReady ? "220ms" : "0ms",
               }}
             >
               <img
                 src="/dhwanit-hero-hd.png?v=1"
                 alt={`${personalInfo.name} portrait`}
                 className="mx-auto block h-auto w-full object-contain object-bottom"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%]"
                 style={{
-                  background: "linear-gradient(to bottom, transparent, #08080a)",
+                  maskImage:
+                    "linear-gradient(to bottom, #000000 0%, #000000 60%, rgba(0,0,0,0.45) 82%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, #000000 0%, #000000 60%, rgba(0,0,0,0.45) 82%, transparent 100%)",
                 }}
               />
             </div>
 
-            {/* 4. Oversized red name — dynamically scaled so every letter fits cleanly */}
+            {/* 4. Oversized red name — visually connected just below blended portrait */}
             <h1
               aria-label={personalInfo.name}
-              className="mt-[0.15rem] flex w-full flex-col items-center overflow-hidden font-display uppercase leading-[0.94] tracking-[-0.015em] text-[var(--accent)]"
-              style={{ fontSize: "clamp(3.1rem, 17.8vw, 5.75rem)" }}
+              className="mt-[-0.65rem] flex w-full flex-col items-center overflow-hidden font-display uppercase leading-[0.88] tracking-[-0.015em] text-[var(--accent)]"
+              style={{ fontSize: "clamp(3.15rem, 18vw, 5.4rem)" }}
             >
               <span className="block overflow-hidden whitespace-nowrap" aria-hidden="true">
                 {firstNameLetters.map((letter, i) => (
                   <span
                     key={`mf-${i}`}
                     className={heroReady ? "letter-rise" : "inline-block opacity-0"}
-                    style={{ animationDelay: `${i * 52}ms` }}
+                    style={{ animationDelay: `${i * 48}ms` }}
                   >
                     {letter}
                   </span>
@@ -382,7 +381,7 @@ export default function Portfolio() {
                   <span
                     key={`ml-${i}`}
                     className={heroReady ? "letter-rise" : "inline-block opacity-0"}
-                    style={{ animationDelay: `${240 + i * 52}ms` }}
+                    style={{ animationDelay: `${220 + i * 48}ms` }}
                   >
                     {letter}
                   </span>
@@ -390,17 +389,17 @@ export default function Portfolio() {
               </span>
             </h1>
 
-            {/* 5. Independent scroll indicator below name */}
+            {/* 5. Compact independent scroll indicator */}
             <button
               type="button"
               onClick={() => handleNavigate("#story")}
-              className="mt-[1.75rem] inline-flex w-fit items-center gap-[0.75rem] py-[0.4rem] text-[0.75rem] font-medium uppercase tracking-[0.22em] text-[#b4b2aa] transition-opacity duration-[520ms] ease-out hover:text-[var(--foreground)]"
+              className="mt-[1.25rem] inline-flex w-fit items-center gap-[0.65rem] py-[0.25rem] text-[0.72rem] font-medium uppercase tracking-[0.22em] text-[#b4b2aa] transition-opacity duration-[520ms] ease-out hover:text-[var(--foreground)]"
               style={{
                 opacity: heroReady ? 1 : 0,
-                transitionDelay: heroReady ? "820ms" : "0ms",
+                transitionDelay: heroReady ? "760ms" : "0ms",
               }}
             >
-              <span aria-hidden="true" className="block h-px w-[2.25rem] bg-[var(--accent)]" />
+              <span aria-hidden="true" className="block h-px w-[2rem] bg-[var(--accent)]" />
               <span>Scroll to enter</span>
             </button>
           </div>

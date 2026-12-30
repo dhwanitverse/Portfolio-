@@ -35,7 +35,7 @@ export default function CinematicNav({ items, onNavigate }: CinematicNavProps) {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
         <nav
           aria-label="Primary navigation"
-          className="pointer-events-auto flex items-center justify-between bg-gradient-to-b from-[#08080a]/90 via-[#08080a]/55 to-transparent px-[22px] py-[1rem] backdrop-blur-[6px] sm:px-[var(--gutter)] sm:py-[1.5rem]"
+          className="pointer-events-auto flex items-center justify-between border-b border-white/[0.04] bg-[#08080a]/95 px-[20px] pb-[0.85rem] pt-[max(0.85rem,env(safe-area-inset-top))] sm:border-b-0 sm:bg-transparent sm:bg-gradient-to-b sm:from-[#08080a]/90 sm:via-[#08080a]/55 sm:to-transparent sm:px-[var(--gutter)] sm:py-[1.5rem] sm:backdrop-blur-[6px]"
         >
           {/* Logo */}
           <a
