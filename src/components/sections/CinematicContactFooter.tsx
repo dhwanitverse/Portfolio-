@@ -385,7 +385,7 @@ export default function CinematicContactFooter() {
           </nav>
 
           {/* Back to top */}
-          <div className="flex flex-col items-start justify-between lg:col-span-2 lg:items-end">
+          <div className="flex flex-col items-start gap-[0.85rem] lg:col-span-2 lg:items-end">
             <a
               href="#top"
               onClick={(e) => handleScrollTo(e, "#top")}
@@ -394,7 +394,7 @@ export default function CinematicContactFooter() {
             >
               <ArrowUp className="h-[1.25rem] w-[1.25rem] transition-transform duration-300 group-hover:-translate-y-0.5" />
             </a>
-            <p className="mt-[1.5rem] text-eyebrow uppercase tracking-[0.2em] text-[var(--muted)] lg:text-right">
+            <p className="text-eyebrow uppercase tracking-[0.2em] text-[var(--muted)] lg:text-right">
               Back to top
             </p>
           </div>
@@ -413,11 +413,11 @@ export default function CinematicContactFooter() {
         {/* Oversized subtle display watermark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none -mb-[0.12em] select-none overflow-hidden pt-[1rem] text-center font-display uppercase leading-[0.82] tracking-[-0.02em] text-[var(--foreground)]/[0.045]"
-          style={{ fontSize: "clamp(3.2rem, 11.8vw, 13.5rem)" }}
+          className="pointer-events-none select-none overflow-hidden whitespace-nowrap pb-[1.25rem] pt-[1rem] text-center font-display uppercase leading-[0.88] tracking-[-0.02em] text-[var(--foreground)]/[0.045]"
+          style={{ fontSize: "clamp(2.8rem, 10.6vw, 12rem)" }}
         >
           {personalInfo.firstName} {personalInfo.lastName}
-          <span className="text-[var(--accent)]/60">.</span>
+          <span className="text-[var(--accent)]/65">.</span>
         </div>
       </div>
     </footer>
