@@ -283,7 +283,7 @@ export default function Portfolio() {
         <section
           ref={heroRef}
           id="top"
-          className="relative flex flex-col overflow-hidden md:min-h-[100svh]"
+          className="hero-section relative flex flex-col overflow-hidden"
         >
           {/* Subtle atmospheric backdrop glow behind the giant name */}
           <div
@@ -297,7 +297,13 @@ export default function Portfolio() {
           />
 
           {/* ── MOBILE HERO (< md): Natural tight editorial composition — zero overlap ── */}
-          <div className="relative z-10 flex w-full flex-col px-[20px] pb-[calc(1.35rem+env(safe-area-inset-bottom))] pt-[calc(5.25rem+env(safe-area-inset-top))] md:hidden">
+          <div
+            className="relative z-10 flex w-full flex-col px-[20px] md:hidden"
+            style={{
+              paddingTop: "calc(92px + env(safe-area-inset-top))",
+              paddingBottom: "calc(22px + env(safe-area-inset-bottom))",
+            }}
+          >
             {/* 1. Role typography */}
             <h2
               className="font-display uppercase leading-[1.0] tracking-[-0.01em] text-[var(--foreground)]"
@@ -337,7 +343,7 @@ export default function Portfolio() {
 
             {/* 3. Centered portrait with smooth CSS alpha mask blending bottom into #08080a */}
             <div
-              className="relative mx-auto mt-[1rem] w-[min(72vw,260px)]"
+              className="relative mx-auto mt-[0.85rem] w-[min(66vw,235px)]"
               style={{
                 opacity: heroReady ? 1 : 0,
                 transitionProperty: "opacity",

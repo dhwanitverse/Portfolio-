@@ -121,6 +121,16 @@ body {
 }
 
 /* Typography utility tokens */
+.hero-section {
+  min-height: auto;
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    min-height: 100svh;
+  }
+}
+
 .font-display {
   font-family: var(--font-anton), "Anton", sans-serif;
   font-weight: 400;
