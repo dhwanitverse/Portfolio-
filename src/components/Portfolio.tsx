@@ -11,7 +11,6 @@ import {
   personalInfo,
   techStackCategories,
 } from "@/data/portfolio";
-import HeroOrb from "@/components/ui/HeroOrb";
 import {
   Eyebrow,
   RevealBlock,
@@ -362,9 +361,6 @@ export default function Portfolio() {
               ))}
             </span>
           </h1>
-
-          {/* Interactive 3D wireframe/glass sculpture in front of the giant red name */}
-          <HeroOrb ready={heroReady} />
 
           {/* Bottom gradient melt */}
           <div
