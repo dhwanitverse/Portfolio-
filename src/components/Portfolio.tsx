@@ -66,9 +66,9 @@ const PRINCIPLES = [
 ];
 
 const IMPACT_STATS = [
-  { value: "6", label: "Projects built & shipped" },
+  { value: "6", label: "Projects built (2 live)" },
   { value: "Top 10", label: "Finalist at TetraTHON 2026" },
-  { value: "3", label: "Internships & hackathon milestones" },
+  { value: "2", label: "Internships" },
   { value: "40+", label: "Technologies & tools used" },
 ];
 
