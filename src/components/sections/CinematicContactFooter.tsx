@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AlertCircle, ArrowUpRight, CheckCircle, Loader2, Send } from "lucide-react";
+import { AlertCircle, ArrowUpRight, Check, CheckCircle, Copy, Loader2, Send } from "lucide-react";
 import { footerSocials, personalInfo } from "@/data/portfolio";
 import { Eyebrow, RevealBlock, RevealLines } from "@/components/ui/RevealPrimitives";
 
@@ -16,9 +16,24 @@ function buildWhatsAppLink(name: string, email: string, message: string) {
 
 export default function CinematicContactFooter() {
   const [formOpen, setFormOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    personalInfo.email
+  )}`;
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard API unavailable; leave silently
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,7 +95,9 @@ export default function CinematicContactFooter() {
       <RevealBlock delay={160}>
         <div className="mt-[3rem] flex flex-col items-start gap-[2rem]">
           <a
-            href={`mailto:${personalInfo.email}`}
+            href={gmailComposeUrl}
+            target="_blank"
+            rel="noreferrer noopener"
             className="group inline-flex items-baseline gap-[0.75rem] break-all font-sans text-h3 font-semibold tracking-[-0.01em] text-[var(--foreground)] transition-all duration-[340ms] ease-out hover:translate-x-[14px] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] sm:gap-[1rem] sm:text-h1"
           >
             <span>{personalInfo.email}</span>
@@ -91,14 +108,34 @@ export default function CinematicContactFooter() {
             />
           </a>
 
-          <button
-            type="button"
-            onClick={() => setFormOpen((prev) => !prev)}
-            className="inline-flex items-center gap-[0.75rem] border border-[var(--line-strong)] px-[1.5rem] py-[0.875rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--foreground)] transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            <Send className="h-[0.95rem] w-[0.95rem]" />
-            <span>{formOpen ? "Hide Message Form" : "Send a Direct Message"}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-[1rem]">
+            <button
+              type="button"
+              onClick={() => setFormOpen((prev) => !prev)}
+              className="inline-flex items-center gap-[0.75rem] border border-[var(--line-strong)] px-[1.5rem] py-[0.875rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--foreground)] transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              <Send className="h-[0.95rem] w-[0.95rem]" />
+              <span>{formOpen ? "Hide Message Form" : "Send a Direct Message"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-[0.65rem] border border-[var(--line)] px-[1.35rem] py-[0.875rem] text-eyebrow font-medium uppercase tracking-[0.18em] text-[var(--muted)] transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--foreground)]"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-[0.95rem] w-[0.95rem] text-[var(--accent)]" />
+                  <span className="text-[var(--foreground)]">Copied!</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-[0.95rem] w-[0.95rem]" />
+                  <span>Copy Email</span>
+                </>
+              )}
+            </button>
+          </div>
 
           {formOpen && (
             <form
