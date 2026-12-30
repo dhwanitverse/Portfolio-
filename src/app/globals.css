@@ -171,6 +171,20 @@ body {
   line-height: 1.2;
 }
 
+/* Slow rotating monogram emblem text ring */
+@keyframes emblem-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.emblem-ring-spin {
+  animation: emblem-spin 26s linear infinite;
+}
+
 /* Marquee animation */
 @keyframes marquee-scroll {
   from {

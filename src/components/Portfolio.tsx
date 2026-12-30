@@ -11,6 +11,7 @@ import {
   personalInfo,
   techStackCategories,
 } from "@/data/portfolio";
+import HeroMonogramEmblem from "@/components/ui/HeroMonogramEmblem";
 import {
   Eyebrow,
   RevealBlock,
@@ -361,6 +362,9 @@ export default function Portfolio() {
               ))}
             </span>
           </h1>
+
+          {/* 3D floating DP monogram emblem */}
+          <HeroMonogramEmblem ready={heroReady} />
 
           {/* Bottom gradient melt */}
           <div
