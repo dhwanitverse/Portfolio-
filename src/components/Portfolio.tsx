@@ -337,7 +337,7 @@ export default function Portfolio() {
 
             {/* 3. Centered portrait cutout below intro */}
             <div
-              className="relative mx-auto mt-[1.75rem] w-[min(78vw,310px)]"
+              className="relative mx-auto mt-[1.25rem] w-[min(70vw,265px)]"
               style={{
                 opacity: heroReady ? 1 : 0,
                 transitionProperty: "opacity",
@@ -363,7 +363,7 @@ export default function Portfolio() {
             {/* 4. Oversized red name — dynamically scaled so every letter fits cleanly */}
             <h1
               aria-label={personalInfo.name}
-              className="mt-[-0.25rem] flex w-full flex-col items-center overflow-hidden font-display uppercase leading-[0.84] tracking-[-0.015em] text-[var(--accent)]"
+              className="mt-[0.15rem] flex w-full flex-col items-center overflow-hidden font-display uppercase leading-[0.94] tracking-[-0.015em] text-[var(--accent)]"
               style={{ fontSize: "clamp(3.1rem, 17.8vw, 5.75rem)" }}
             >
               <span className="block overflow-hidden whitespace-nowrap" aria-hidden="true">
@@ -408,7 +408,7 @@ export default function Portfolio() {
           {/* ── DESKTOP HERO (>= md): Preserved layered editorial composition ── */}
           <div
             ref={heroTopRef}
-            className="relative z-30 hidden flex-row items-start justify-between gap-[1.5rem] px-[var(--gutter)] pt-[5.75rem] will-change-transform md:flex"
+            className="relative z-30 hidden flex-row items-start justify-between gap-[1.5rem] px-[var(--gutter)] pt-[7.5rem] will-change-transform md:flex lg:pt-[5.75rem]"
           >
             <h2 className="font-display text-h2 uppercase leading-[1.05] tracking-[-0.01em] text-[var(--foreground)]">
               {HERO_ROLES.map((role, i) => (
